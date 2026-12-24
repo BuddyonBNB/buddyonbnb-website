@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buddy Meme Contest | Before Doge, there was Buddy</title>
+<meta name="description" content="Buddy meme contest: make a meme, video or artwork, quote our post on X and win BUDDY. Free meme kit inside.">
+<meta property="og:title" content="Buddy Meme Contest">
+<meta property="og:description" content="Make a meme, video or artwork about the first crypto dog and win BUDDY.">
+<meta property="og:image" content="https://buddyonbnb.org/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00010A">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(fonts/unbounded.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-display:swap}
+:root{--bg:#00010A;--panel:#0a1028;--line:rgba(63,224,255,.22);--gold:#F3BA2F;--gold2:#FF8A00;--cyan:#3FE0FF;--text:#e9eefc;--mute:#9aa6c6;--ok:#3DDC84;--bad:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Bricolage,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--cyan)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+nav a.home{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font:700 18px Unbounded,system-ui}
+nav a.home img{width:34px;height:34px;border-radius:50%}
+nav .links a{margin-left:14px;font-size:14px;color:var(--mute);text-decoration:none}
+.hero{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/1;background:transparent;box-shadow:0 30px 80px -30px rgba(63,224,255,.35)}
+.badge{display:inline-block;font:700 12px/1 Unbounded,system-ui;letter-spacing:.12em;text-transform:uppercase;color:#000;background:linear-gradient(90deg,var(--gold),var(--gold2));padding:8px 12px;border-radius:999px}
+.badge.ended{background:#444;color:#ddd}
+h1{font:800 clamp(30px,6vw,58px)/1.05 Unbounded,system-ui;margin:22px 0 6px;color:var(--gold);text-shadow:0 0 24px rgba(243,186,47,.35)}
+.sub{font-size:clamp(17px,2.4vw,21px);color:#fff;margin:0 0 6px}
+.dates{color:var(--mute);margin:0 0 18px}
+.count{display:flex;gap:10px;margin:8px 0 26px;flex-wrap:wrap}
+.count div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:78px;text-align:center}
+.count b{display:block;font:700 26px Unbounded,system-ui;color:#fff}
+.count span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 30px}
+.prize{background:var(--panel);border:2px solid var(--c,var(--gold));border-radius:18px;padding:18px;text-align:center}
+.prize .m{font-size:30px}.prize .k{color:var(--mute);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.prize .v{font:800 30px Unbounded,system-ui;color:var(--c,var(--gold));margin-top:4px}.prize .v small{font:600 14px Bricolage,system-ui;color:#dfe6ff}
+h2{font:700 22px Unbounded,system-ui;margin:34px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#000;font-weight:800;margin-bottom:8px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#000}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.kit{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.kit img{width:100%;border-radius:12px;display:block}
+.kit ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px}
+label{font-weight:700;font-size:14px}label small{color:var(--mute);font-weight:500}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2a3866;background:#060b1f;color:#fff;font-size:16px}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cats label{flex:1;min-width:110px;text-align:center;padding:12px;border:1px solid #2a3866;border-radius:12px;cursor:pointer;font-weight:700}
+.cats input{display:none}.cats input:checked+span{color:#000}
+.cats label:has(input:checked){background:var(--gold);color:#000;border-color:var(--gold)}
+.msg{min-height:22px;font-weight:700}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.hp{position:absolute;left:-9999px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .who{font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#1b2550;color:var(--cyan)}
+.tag.video{color:var(--gold)}.tag.art{color:#ff9e6b}
+.card p{margin:0;color:#cfd7f3;font-size:14px}
+.card a.view{margin-top:auto;font-weight:800;text-decoration:none}
+.empty{color:var(--mute)}
+.rules{color:var(--mute);padding-left:20px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:40px 0}
+@media (max-width:780px){.prizes{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.kit{grid-template-columns:1fr}}
+@media (max-width:420px){.steps{grid-template-columns:1fr}}
+.hero .banner{display:block;width:100%;height:100%;object-fit:cover}.hero .bnr-live{height:100%}
+</style>
+<style>.bg-links{display:flex;flex-wrap:wrap;gap:6px 16px}.bg-tags{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.bg-count{font-size:11px;opacity:.75;white-space:nowrap}</style><style id="pf-contest">nav .links{overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav .links::-webkit-scrollbar{display:none}</style><style id="pf-css">#fxSky i.cl{display:none!important}
+#fxBoot2.out{transition:opacity .25s,visibility .25s!important}
+#fxBoot2.out .b2{opacity:0!important;transition:opacity .15s}
+.bnr-hud span{white-space:nowrap}
+nav.pagebar a[href*="play"]:not(.on):not([aria-current]),nav.pagebar a[href*="block"]:not(.on):not([aria-current]){display:none!important}
+.pf-home nav.fx-secbar{display:none!important}
+.pf-home .hero-in>.hero-copy{order:-1}
+.pf-home .hero-in>.hero-art{margin-top:64px}
+.pf-home .hero-copy a.fx-ring{display:none!important}
+.pf-home .fx-stats>div:has(b[data-src="sPrice"]),.pf-home .fx-stats>div:has(b[data-src="sMcap"]){display:none!important}
+.pf-home .fx-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pf-stale{display:none!important}
+footer{padding-bottom:150px!important}
+.pf-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style><script>if(/^\/(index(\.html)?)?$/.test(location.pathname))document.documentElement.classList.add('pf-home')</script></head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="home" href="/"><img src="img/coin-256.webp?v=20261126" alt="">$BUDDY</a>
+    <div class="links"><a href="/">Home</a><a href="/rewards.html">BTC rewards</a><a href="/story.html">Story</a><a href="/proof.html">Proof</a><a href="/ambassadors">Ambassadors</a><a href="/contest">Contest</a><a href="/memes.html">Memes</a></div>
+  </nav>
+
+  <div class="hero"><img class="banner" src="img/hero/banner-1600.webp?v=20261125" srcset="img/hero/banner-1600.webp?v=20261125 1600w, img/hero/banner-hd.webp?v=20261125 3000w" sizes="(max-width:1100px) 100vw, 1100px" width="1500" height="500" fetchpriority="high" decoding="async" alt="Buddy, the first crypto dog: Before Doge, There Was Buddy"></div>
+
+  <span class="badge" id="badge" style="margin-top:18px">Meme Contest</span>
+  <h1 id="title">Meme Contest</h1>
+  <p class="sub" id="theme"></p>
+  <p class="dates" id="dates"></p>
+  <div class="count" id="count"></div>
+
+  <div class="prizes" id="prizes"></div>
+
+  <h2>How to enter</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><div>Follow <a href="https://x.com/BuddyonBNB" target="_blank" rel="noopener">@BuddyonBNB</a> on X</div></div>
+    <div class="step"><b>2</b><div>Make a meme, video or artwork about Buddy, in your own style. The free meme kit is optional.</div></div>
+    <div class="step"><b>3</b><div><b style="all:unset;font-weight:800">Enter one of two ways:</b> quote our contest post on X, <b style="all:unset;font-weight:800">or</b> submit your post link below. Either one counts. <span id="tagline"></span></div></div>
+    <div class="step"><b>4</b><div>Tag 1 friend in your post. 🐶</div></div>
+  </div>
+  <div class="btns">
+    <a class="btn gold" id="postBtn" href="#" target="_blank" rel="noopener">🐦 Open the contest post on X</a>
+    <a class="btn ghost" href="/kit">📦 Download the meme kit</a>
+  </div>
+
+  <h2>Free meme kit <small style="font:600 14px Bricolage,system-ui;color:var(--mute)">(optional)</small></h2>
+  <div class="kit">
+    <img src="https://buddy-kit.pages.dev/preview.jpg" alt="Meme kit preview" loading="lazy" onerror="this.style.display='none'">
+    <div>
+      <p style="margin:0">Everything you need to make an entry in two minutes:</p>
+      <ul>
+        <li>HD Buddy cutout (transparent)</li>
+        <li>HD coin logo and banner</li>
+        <li>"Who came first?" and timeline templates</li>
+      </ul>
+      <div class="btns"><a class="btn gold" href="/kit">⬇️ Download (6 MB)</a></div>
+    </div>
+  </div>
+
+  <h2 id="submitH">Submit your entry <small style="font:600 14px Bricolage,system-ui;color:var(--mute)">(or just quote our post on X)</small></h2>
+  <form id="f" novalidate>
+    <div>
+      <label for="url">Link to your X post</label>
+      <input id="url" name="url" inputmode="url" placeholder="https://x.com/you/status/123..." required>
+    </div>
+    <div>
+      <label>Category</label>
+      <div class="cats" id="cats"></div>
+    </div>
+    <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn gold" id="go" type="submit">Submit entry</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+
+  <h2>Entries <span id="n" style="color:var(--mute);font-size:16px"></span></h2>
+  <div class="wall" id="wall"><p class="empty">Loading entries...</p></div>
+
+  <h2>Rules</h2>
+  <ul class="rules">
+    <li>Original work only. AI is fine, stolen art is not.</li>
+    <li>Enter on X (quote the contest post) or here on the website. Either one counts, you don't need both.</li>
+    <li>Enter as many times as you like.</li>
+    <li>The meme kit is optional. Any original Buddy meme, video or art counts.</li>
+    <li>Winners are picked by the team; likes and reposts help.</li>
+    <li>Winners are contacted on X and paid in BUDDY.</li>
+    <li>Keep it fun, no hate.</li>
+  </ul>
+  <p style="color:var(--mute)">Past winners are on the <a href="memes.html">Wall of Fame</a>.</p>
+
+  <footer>Before Doge, there was Buddy. 🐾 · <a href="/">buddyonbnb.org</a></footer>
+</div>
+
+<script>
+/* ===== CONTEST SETTINGS: change this block for each new contest ===== */
+var CONTEST = {
+  id: '2',
+  title: 'Meme Contest',
+  theme: '"Before Doge, there was Buddy" · Show the world who came first',
+  tag: '#BeforeDogeThereWasBuddy',
+  start: '2026-11-27T12:00:00-05:00',  /* 12 PM ET */
+  end:   '2026-12-06T23:59:59-05:00',
+  results: 'Winners announced shortly after entries close',
+  post: '',  /* paste the X contest post link here when it's live */
+  prizes: [
+    { m: '🥇', k: 'Best Video',   v: '$80', c: '#F3BA2F', cat: 'video' },
+    { m: '🥈', k: 'Best Meme',    v: '$50', c: '#dfe3ee', cat: 'meme'  },
+    { m: '🥉', k: 'Best Artwork', v: '$20', c: '#ff9e6b', cat: 'art'   }
+  ]
+};
+/* ==================================================================== */
+var API = 'https://pack-quest.buddyonbnb.workers.dev';
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var S = Date.parse(CONTEST.start), E = Date.parse(CONTEST.end);
+  var fmt = function(t){ return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}); };
+  document.title = 'Buddy ' + CONTEST.title + ' | Before Doge, there was Buddy';
+  $('title').textContent = CONTEST.title;
+  $('theme').textContent = CONTEST.theme;
+  $('tagline').textContent = 'Use ' + CONTEST.tag + '.';
+  $('dates').textContent = fmt(S) + ', 12 PM ET – ' + fmt(E) + ' (entries close 11:59 PM ET) · ' + CONTEST.results;
+  $('prizes').innerHTML = CONTEST.prizes.map(function(p){
+    return '<div class="prize" style="--c:'+p.c+'"><div class="m">'+p.m+'</div><div class="k">'+p.k+'</div><div class="v">'+p.v+' <small>in BUDDY</small></div></div>';
+  }).join('');
+  $('cats').innerHTML = CONTEST.prizes.map(function(p,i){
+    return '<label><input type="radio" name="cat" value="'+p.cat+'"'+(i===1?' checked':'')+'><span>'+p.k.replace('Best ','')+'</span></label>';
+  }).join('');
+  var pb = $('postBtn');
+  if (CONTEST.post) pb.href = CONTEST.post; else { pb.setAttribute('aria-disabled','true'); pb.textContent = '🐦 Contest post goes live ' + fmt(S); }
+
+  function tick(){
+    var now = Date.now(), b = $('badge');
+    var target = now < S ? S : E, label = now < S ? 'Starts in' : 'Ends in';
+    if (now > E){ b.textContent = 'Contest ended'; b.className = 'badge ended'; $('count').innerHTML = '<div><b>🏁</b><span>'+CONTEST.results+'</span></div>'; return; }
+    b.textContent = now < S ? 'Coming soon' : 'Live now';
+    var d = Math.max(0, target - now), D = Math.floor(d/864e5), H = Math.floor(d%864e5/36e5), M = Math.floor(d%36e5/6e4), s = Math.floor(d%6e4/1e3);
+    $('count').innerHTML = '<div><span>'+label+'</span></div>' + [[D,'days'],[H,'hours'],[M,'min'],[s,'sec']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+  }
+  tick(); setInterval(tick, 1000);
+
+  var esc = function(s){ return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+  var catName = {}; CONTEST.prizes.forEach(function(p){ catName[p.cat] = p.k.replace('Best ',''); });
+  function card(e){
+    return '<div class="card"><div class="top"><span class="who">@'+esc(e.u)+'</span><span class="tag '+esc(e.c)+'">'+esc(catName[e.c]||e.c)+'</span></div>'+
+      '<p>'+esc(e.x||'')+'</p><a class="view" href="https://x.com/'+esc(e.u)+'/status/'+esc(e.id)+'" target="_blank" rel="noopener">View on X →</a></div>';
+  }
+  function load(){
+    fetch(API + '/entries?c=' + CONTEST.id).then(function(r){return r.json();}).then(function(j){
+      var l = j.list || []; $('n').textContent = l.length ? '(' + l.length + ')' : '';
+      $('wall').innerHTML = l.length ? l.map(card).join('') : '<p class="empty">No entries yet. Be the first! 🐶</p>';
+    }).catch(function(){ $('wall').innerHTML = '<p class="empty">Entries will show here.</p>'; });
+  }
+  load();
+
+  var ERR = { url:'That doesn\'t look like an X post link.', early:'That post is from before the contest started.', closed:'The contest is closed.',
+    limit:'Too many submissions today. Try again tomorrow.', dupe:'That entry is already in! 🐾', notfound:'We couldn\'t open that post. Is it public?',
+    nobuddy:'Your post needs to mention Buddy (use ' + CONTEST.tag + ').' };
+  $('f').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var m = $('msg'), url = $('url').value.trim();
+    if (!/^https?:\/\/(www\.|mobile\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+/.test(url)){ m.className='msg bad'; m.textContent = ERR.url; return; }
+    var cat = (document.querySelector('input[name=cat]:checked')||{}).value || 'meme';
+    $('go').disabled = true; m.className='msg'; m.textContent = 'Checking your post...';
+    fetch(API + '/entry', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ url:url, cat:cat, hp:document.querySelector('.hp').value }) })
+      .then(function(r){return r.json();}).then(function(j){
+        if (j.ok){ m.className='msg ok'; m.textContent = 'You\'re in! 🎉 Good luck. Share your post to get more likes.'; $('f').reset(); load(); }
+        else { m.className='msg bad'; m.textContent = ERR[j.err] || 'Something went wrong. Try again.'; }
+      }).catch(function(){ m.className='msg bad'; m.textContent = 'Network error. Try again.'; })
+      .then(function(){ $('go').disabled = false; });
+  });
+})();
+</script>
+<script src="bnr.js?v=20261126p" defer></script>
+<script>(function(){var w=document.getElementById('wall');if(!w)return;function g(){var cards=[].slice.call(w.querySelectorAll('.card:not([data-bg])'));if(!cards.length)return;var map={},order=[];cards.forEach(function(c){c.setAttribute('data-bg','1');var e=c.querySelector('.who');var k=e?e.textContent.trim().toLowerCase():'';if(!map[k]){map[k]=[];order.push(k)}map[k].push(c)});order.forEach(function(k){var list=map[k];if(list.length<2)return;var first=list[0],top=first.querySelector('.top'),seen={};var tags=document.createElement('span');tags.className='bg-tags';var cnt=document.createElement('span');cnt.className='bg-count';cnt.textContent=list.length+' entries';tags.appendChild(cnt);var box=document.createElement('div');box.className='bg-links';list.forEach(function(c,i){[].slice.call(c.querySelectorAll('.top .tag')).forEach(function(t){if(!seen[t.className]){seen[t.className]=1;tags.appendChild(i?t.cloneNode(true):t)}});var a=c.querySelector('a.view');if(a){var n=a.cloneNode(true);n.textContent='Entry '+(i+1)+' →';box.appendChild(n)}if(i>0)c.remove()});top.appendChild(tags);var v=first.querySelector('a.view');if(v)v.replaceWith(box)});var n=document.getElementById('n');if(n)n.textContent='('+w.querySelectorAll('.bg-links a, .card > a.view').length+')'}new MutationObserver(g).observe(w,{childList:true});g()})();</script><script>(function(){
+  if (window.__ctNew) return; window.__ctNew = 1;
+  var IMG = 'https://pack-quest.buddyonbnb.workers.dev/img/';
+  var W = [
+    { m:'🥇', cls:'g', cat:'Best Video', usd:'$80 in BUDDY', u:'0xmonarch_', img:'w-video.jpg', url:'https://x.com/0xmonarch_/status/2129703342863753365', cta:'Watch on X →', d:'A full 3-minute animated film of Buddy’s real story: the shelter, the sick heart, the vet visits and the people who refused to give up on him.' },
+    { m:'🥈', cls:'s', cat:'Best Meme', usd:'$50 in BUDDY', u:'GABYcrrypt', img:'w-meme.jpg', url:'https://x.com/GABYcrrypt/status/2126602160167158018', cta:'View on X →', d:'A meme that tells the story most of crypto never heard: before Doge, there was Buddy. The pack loved this one.' },
+    { m:'🥉', cls:'b', cat:'Best Artwork', usd:'$20 in BUDDY', u:'MTAavatar', img:'w-art.jpg', url:'https://x.com/MTAavatar/status/2129789881442537716', cta:'View on X →', d:'Buddy’s portrait made by hand out of waste hair, with the whole process on film. Pure patience and creativity.' }
+  ];
+  var css = '' +
+  '.ct-hide{display:none!important}' +
+  '.ct-win{margin:26px 0 8px}' +
+  '.ct-stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 26px}' +
+  '.ct-stats span{background:#0a1028;border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:8px 16px;font-size:14px;color:#c9d2ee}' +
+  '.ct-stats b{color:#F3BA2F;font-weight:800;margin-right:4px}' +
+  '.ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}' +
+  '@media(max-width:820px){.ct-grid{grid-template-columns:1fr}}' +
+  '.ct-card{background:#0a1028;border:1.5px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}' +
+  '.ct-card:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.45)}' +
+  '.ct-card.g{border-color:#F3BA2F}.ct-card.s{border-color:#c9cfdd}.ct-card.b{border-color:#d9853b}' +
+  '.ct-img{aspect-ratio:4/3;background:#050817 center/contain no-repeat;border-bottom:1px solid rgba(255,255,255,.06)}' +
+  '.ct-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}' +
+  '.ct-top{display:flex;align-items:center;gap:10px}' +
+  '.ct-m{font-size:28px;line-height:1}' +
+  '.ct-cat{white-space:nowrap;font-family:Unbounded,system-ui;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}' +
+  '.g .ct-cat{color:#F3BA2F}.s .ct-cat{color:#dfe4ef}.b .ct-cat{color:#e59a52}' +
+  '.ct-usd{font-size:13px;color:#9fb0cc;margin-top:-4px}' +
+  '.ct-u{font-family:Unbounded,system-ui;font-size:19px;font-weight:700;color:#fff}' +
+  '.ct-d{font-size:14px;line-height:1.5;color:#b9c3dd;flex:1}' +
+  '.ct-go{font-weight:700;color:#F3BA2F;font-size:14px}' +
+  '.ct-paid{font-size:13px;color:#8f9bc4;margin-top:12px}' +
+  '.ct-more{display:block;margin:22px auto 0;background:#0a1028;color:#fff;border:1.5px solid #F3BA2F;border-radius:999px;padding:12px 26px;font:700 15px Bricolage,system-ui;cursor:pointer}' +
+  '.ct-more:hover{background:#F3BA2F;color:#0b0b0f}' +
+  '.ct-next{margin:44px 0 10px;border-radius:20px;padding:26px 28px;background:linear-gradient(135deg,#132a6b 0%,#0a1028 60%);border:1.5px solid rgba(243,186,47,.55);display:flex;align-items:center;gap:22px;flex-wrap:wrap}' +
+  '.ct-next h3{font-family:Unbounded,system-ui;font-size:22px;margin:0 0 6px;color:#fff}' +
+  '.ct-next p{margin:0;color:#c9d2ee;font-size:15px;line-height:1.5}' +
+  '.ct-next a{margin-left:auto;background:#F3BA2F;color:#0b0b0f;font-weight:800;border-radius:999px;padding:13px 24px;text-decoration:none;white-space:nowrap}' +
+  '.ct-sec{font-family:Unbounded,system-ui;font-size:24px;margin:40px 0 6px}' +
+  '.ct-note{color:#9fb0cc;font-size:14px;margin:0 0 16px}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  function $(s){ return document.querySelector(s); }
+  function hide(el){ if (el) el.classList.add('ct-hide'); }
+  function h2With(t){ return [].slice.call(document.querySelectorAll('.wrap > h2')).filter(function(h){ return h.textContent.indexOf(t) === 0; })[0]; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function build(){
+    var wall = $('#wall'); if (!wall || !wall.querySelector('.card')) return false;
+    document.title = 'Buddy Meme Contest Winners | Before Doge, there was Buddy';
+    var title = $('#title'); if (title) title.textContent = 'Meme Contest Winners';
+    var dates = $('#dates'); if (dates) dates.textContent = 'Nov 27 – Dec 6, 2026 · Winners announced Dec 7';
+    hide($('#count')); hide($('#prizes'));
+    ['How to enter','Free meme kit','Submit your entry','Rules'].forEach(function(t){ var h = h2With(t); if (!h) return; hide(h); var n = h.nextElementSibling; while (n && n.tagName !== 'H2' && n.id !== 'wall' && n.tagName !== 'FOOTER') { hide(n); n = n.nextElementSibling; } });
+    hide($('#teamBox'));
+    var win = document.createElement('div'); win.className = 'ct-win';
+    win.innerHTML = '<div class="ct-stats"><span><b id="ctE">\u2013</b>entries</span><span><b id="ctC">\u2013</b>creators</span><span>thank you, pack 💛</span></div>' +
+      '<div class="ct-grid">' + W.map(function(w){ return '<a class="ct-card ' + w.cls + '" href="' + w.url + '" target="_blank" rel="noopener">' +
+        '<div class="ct-img" style="background-image:url(' + IMG + w.img + ')"></div>' +
+        '<div class="ct-body"><div class="ct-top"><span class="ct-m">' + w.m + '</span><span class="ct-cat">' + w.cat + '</span></div>' +
+        '<div class="ct-u">@' + esc(w.u) + '</div><div class="ct-usd">' + w.usd + '</div><div class="ct-d">' + esc(w.d) + '</div><div class="ct-go">' + w.cta + '</div></div></a>'; }).join('') + '</div>' +
+      '<p class="ct-paid">Prizes are paid to the winners’ wallets. Congratulations, and thank you to every creator.</p>';
+    (dates || title).insertAdjacentElement('afterend', win);
+    var eh = h2With('Entries');
+    if (eh) { hide(eh); var nh = document.createElement('h2'); nh.className = 'ct-sec'; nh.textContent = 'Every entry'; var note = document.createElement('p'); note.className = 'ct-note'; note.textContent = 'The full archive. Every creator who showed up for Buddy, one card per person.'; eh.insertAdjacentElement('afterend', nh); nh.insertAdjacentElement('afterend', note); }
+    var STEP = 24, shown = STEP;
+    var hs = document.createElement('style'); document.head.appendChild(hs);
+    var more = document.createElement('button'); more.className = 'ct-more'; more.type = 'button';
+    function paint(){
+      var n = wall.querySelectorAll(':scope > .card').length;
+      hs.textContent = '#wall > .card:nth-child(n+' + (shown + 1) + '){display:none!important}';
+      more.style.display = shown >= n ? 'none' : '';
+      more.textContent = 'Load more entries (' + Math.max(0, n - shown) + ' more)';
+      var links = wall.querySelectorAll('.card a').length;
+      var ce = document.getElementById('ctE'), cc = document.getElementById('ctC');
+      if (cc) cc.textContent = n; if (ce) ce.textContent = links || n;
+    }
+    more.onclick = function(){ shown += STEP; paint(); };
+    wall.insertAdjacentElement('afterend', more); paint();
+    new MutationObserver(function(){ paint(); }).observe(wall, { childList: true });
+    var next = document.createElement('div'); next.className = 'ct-next';
+    next.innerHTML = '<div><h3>The next competition is live 🐺</h3><p>Build the Pack Season 1: bring people in, make Buddy content and climb the leaderboard. Weekly Showdowns and prizes for the top 5.</p></div><a href="/ambassadors">Join Build the Pack →</a>';
+    more.insertAdjacentElement('afterend', next);
+    return true;
+  }
+  function go(){ if (build()) return; var tries = 0; var iv = setInterval(function(){ if (build() || ++tries > 60) clearInterval(iv); }, 250); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script><script src="https://pack-quest.buddyonbnb.workers.dev/xmas.js" defer></script><script>(function(){try{function fix(){document.querySelectorAll('.fw-g > div').forEach(function(c){var b=c.querySelector('b');if(!b)return;var m=(b.textContent||'').match(/^\s*(\d+)\s*(d\b|天|días?|dias?)/i);c.classList.toggle('pf-stale',!!(m&&+m[1]>3));});}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,2000);}catch(e){}})();</script></body>
+</html>

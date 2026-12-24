@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<script>/* phone lite mode: phones, touch devices, reduced motion or data saver get a lighter, mostly static version. ?full forces the full version, ?lite forces lite. */(function(){var d=document.documentElement,q=location.search;try{var c=navigator.connection,l=matchMedia("(max-width:700px),(pointer:coarse),(prefers-reduced-motion:reduce)").matches||!!(c&&c.saveData);if(/[?&]lite\b/.test(q))l=true;if(/[?&]full\b/.test(q))l=false;if(l)d.classList.add("lite")}catch(e){}window.FX_LITE=d.classList.contains("lite")})();</script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ==============================================================
+     LAUNCH SETTINGS — the only thing you need to edit.
+
+     ca:          paste the BNB Chain contract address between the quotes
+                  (starts with 0x). The CA box, BscScan link, price,
+                  market cap, volume, liquidity, holders and the live
+                  chart all switch on by themselves once this is filled.
+
+     dexscreener: optional. Paste the DexScreener link if you want the
+                  Chart buttons to go somewhere specific. If you leave it
+                  empty, the site finds the pair on DexScreener by itself
+                  and the Chart buttons appear as soon as it's listed.
+     ============================================================== -->
+<script>
+  window.BUDDY = {
+    ca: "0x4e0026b2a27f60cd7ed8bb71f9489501b1f87777",
+    dexscreener: "",
+    // Visitor stats: paste your Cloudflare Web Analytics token here (Cloudflare dashboard > Analytics & Logs > Web Analytics > Add a site).
+    // Leave it empty if the site is hosted on Cloudflare Pages with Web Analytics switched on, which needs no code.
+    cfAnalytics: "",
+    // PRESS: when an article about Buddy comes out, add one line here and the "As seen in" section appears by itself.
+    // Example: { outlet: "Bitcoin Magazine", title: "The dog in block 299,825", url: "https://...", date: "Nov 2026" },
+    press: []
+  };
+</script>
+
+<title>Proof | $BUDDY, The First Dog On Chain</title>
+<meta name="description" content="The proof behind $BUDDY: Buddy on Bitcointalk in 2013, before Dogecoin, and Bitcoin block 299,825 from May 9, 2014 that reads &quot;Buddy is the best dog in the world&quot;. Every date is public and you can check it yourself.">
+<meta name="theme-color" content="#020308">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$BUDDY | The First Dog On Chain, now on BNB Chain">
+<meta property="og:description" content="&quot;Buddy is the best dog in the world.&quot; Bitcoin block 299,825, May 9, 2014. The First Dog On Chain, now on BNB Chain. Hold $BUDDY, earn Bitcoin.">
+<meta property="og:image" content="https://buddyonbnb.org/img/og-proof.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://buddyonbnb.org/proof"><link rel="canonical" href="https://buddyonbnb.org/proof">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@buddyonbnb">
+<meta name="twitter:image" content="https://buddyonbnb.org/img/og-proof.jpg?v=1">
+<link rel="icon" type="image/png" href="img/coin-128.png?v=20261126">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="$BUDDY">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=20261125">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+/* self-hosted fonts (SIL Open Font License, see /fonts) so the page never waits on Google, which is blocked in mainland China */
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+:root{
+  --bg:#020308;
+  --bg-2:#060A16;
+  --panel:#0A1224;
+  --line:#1C2B52;
+  --line-soft:#111A33;
+  --gold:#F3BA2F;
+  --gold-hi:#FFD85C;
+  --gold-deep:#C98F12;
+  --slab:#000000;
+  --cream:#F8F2E4;
+  --read-c:#D5DCEB;
+  --dim:#A8B2C8;
+  --faint:#6E7A96;
+  --up:#86CF8F;
+  --down:#EF8270;
+  --cjk-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+  --display:"Bricolage Grotesque",var(--cjk-sans);
+  --read:"Newsreader","Songti SC","Noto Serif CJK SC","Noto Serif SC",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --pad:clamp(20px,4.5vw,40px);
+  --wrap:1180px;
+  --nav-h:64px;
+  --bar-h:40px;
+}
+html[lang="zh-CN"]{--read:var(--display)}
+
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + var(--bar-h) + 16px);-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:var(--display);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+::selection{background:var(--gold);color:var(--bg)}
+a{color:var(--gold)}
+a:hover{color:var(--gold-hi)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(2,3,8,.84);
+  backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-in{
+  max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad);
+  height:var(--nav-h);display:flex;align-items:center;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em;font-variation-settings:"wdth" 100}
+.brand img{width:36px;height:36px;display:block}
+.brand:hover{color:var(--cream)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{
+  white-space:nowrap;
+  color:var(--dim);text-decoration:none;font-size:15px;font-weight:500;
+  padding:8px 12px;border-radius:999px;transition:color .2s,background .2s;
+}
+.links a:hover{color:var(--cream);background:var(--panel)}
+.lang{
+  display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--bg-2);flex-shrink:0;
+}
+.lang button{
+  font-size:13px;font-weight:700;color:var(--dim);
+  padding:6px 12px;border-radius:999px;min-width:44px;transition:background .2s,color .2s;
+}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--bg)}
+.lang button:not([aria-pressed="true"]):hover{color:var(--cream)}
+.menu-btn{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);position:relative;flex-shrink:0}
+.menu-btn span:not(.sr){position:absolute;left:12px;right:12px;height:2px;background:var(--cream);border-radius:2px;transition:transform .25s,top .25s}
+.menu-btn span:nth-child(1){top:16px}
+.menu-btn span:nth-child(2){top:23px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){top:20px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){top:20px;transform:rotate(-45deg)}
+@media(max-width:1080px){
+  .lang{margin-left:auto}
+  .menu-btn{display:block}
+  .links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;gap:0;margin:0;
+    background:var(--bg);border-bottom:1px solid var(--line);
+    padding:8px var(--pad) 16px;
+    transform-origin:top;transform:scaleY(.96);opacity:0;visibility:hidden;
+    transition:opacity .2s,transform .2s,visibility .2s;
+  }
+  .links.open{opacity:1;transform:none;visibility:visible}
+  .links a{font-size:18px;padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line-soft)}
+  .links a:last-child{border-bottom:0}
+  .links a:hover{background:none}
+}
+
+@media(max-width:370px){.nav-in{gap:10px}.brand{font-size:16px;gap:8px}.brand img{width:30px;height:30px}.lang button{padding:6px 9px;min-width:0;font-size:12.5px}.menu-btn{width:40px;height:40px}.menu-btn span:not(.sr){left:11px;right:11px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(28px,5vw,72px) 0 clamp(64px,8vw,104px);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;pointer-events:none;
+  width:900px;height:900px;right:-240px;top:-260px;
+  background:radial-gradient(circle,rgba(47,155,255,.16),transparent 62%);
+}
+.hero-in{
+  position:relative;max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad);
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(36px,5.5vw,80px);align-items:center;
+}
+.hero-art{position:relative;order:2}
+.slab{
+  position:relative;aspect-ratio:1;border-radius:34px;overflow:hidden;background:var(--slab);
+  box-shadow:0 50px 90px -50px rgba(47,155,255,.55),0 0 0 1px rgba(255,255,255,.06) inset;
+}
+.slab img{width:100%;height:100%;object-fit:cover;display:block}
+.stamp{
+  position:absolute;left:-26px;bottom:-26px;
+  width:clamp(104px,11vw,138px);aspect-ratio:1;border-radius:50%;
+  background:var(--bg);box-shadow:0 0 0 6px var(--bg),0 18px 40px -12px rgba(0,0,0,.6);
+  display:grid;place-items:center;
+}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+.stamp text{font-family:var(--display);font-weight:700;font-size:10.4px;letter-spacing:.06em;fill:var(--gold)}
+.stamp-core{
+  font-weight:800;font-size:clamp(17px,1.9vw,22px);color:var(--cream);letter-spacing:-.01em;
+  font-variation-settings:"wdth" 100;line-height:1;text-align:center;
+}
+.stamp-core small{display:block;font-size:.5em;font-weight:600;color:var(--dim);letter-spacing:.04em;margin-top:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hero-copy{order:1;min-width:0}
+.kicker{
+  display:flex;align-items:center;gap:10px;
+  color:var(--dim);font-size:15px;font-weight:500;margin-bottom:18px;
+}
+.kicker::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--gold);flex-shrink:0;box-shadow:16px 0 0 -1px rgba(47,155,255,.45),31px 0 0 -2px rgba(47,155,255,.2)}
+.kicker::before{margin-right:30px}
+h1{
+  font-weight:800;
+  font-size:clamp(46px,6.5vw,92px);
+  line-height:.94;
+  letter-spacing:-.025em;
+  font-variation-settings:"wdth" 100,"opsz" 96;
+  text-wrap:balance;
+}
+h1 .q{color:var(--gold)}
+h1 .q:first-child{margin-left:-.42em}
+.h1-orig{display:none;margin-top:14px;color:var(--dim);font-size:15px}
+.h1-orig span{color:var(--cream);font-family:var(--read);font-style:italic;font-size:17px}
+html[lang="zh-CN"] h1 .nw{white-space:nowrap}
+html[lang="zh-CN"] h1{font-size:clamp(34px,4.3vw,62px);line-height:1.08;letter-spacing:0}
+html[lang="zh-CN"] .h1-orig{display:block}
+.lede{
+  font-family:var(--read);font-size:clamp(18px,1.7vw,21px);line-height:1.55;
+  color:var(--read-c);max-width:34em;margin-top:22px;
+}
+html[lang="zh-CN"] .lede{font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.85}
+
+/* CA box */
+.ca{
+  margin-top:30px;max-width:560px;
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:14px 14px 14px 18px;
+}
+.ca-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.ca-label{font-size:13px;font-weight:600;color:var(--dim)}
+.ca-scan{font-size:13px;font-weight:600;text-decoration:none}
+.ca-scan:hover{text-decoration:underline}
+.ca-row{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  background:var(--bg);border:1px solid var(--line-soft);border-radius:12px;padding:12px 12px 12px 14px;
+  transition:border-color .2s;
+}
+.ca-row:not(:disabled):hover{border-color:var(--gold)}
+.ca-row:disabled{cursor:default}
+.ca-addr{flex:1;min-width:0;display:flex;font-family:var(--mono);font-size:14px;color:var(--cream)}
+.ca-head{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ca-tail{flex-shrink:0}
+.ca[data-state="pending"] .ca-addr{font-family:var(--display);color:var(--dim);font-size:14.5px;line-height:1.45}
+.ca[data-state="pending"] .ca-head{white-space:normal}
+.ca-copy{
+  flex-shrink:0;font-size:13px;font-weight:700;color:var(--bg);background:var(--gold);
+  padding:7px 14px;border-radius:999px;transition:background .2s;
+}
+.ca-row:hover .ca-copy{background:var(--gold-hi)}
+.ca.copied .ca-copy{background:var(--up)}
+
+/* buttons */
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-width:600px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 20px;border-radius:999px;
+  font-family:var(--display);font-size:15px;font-weight:600;line-height:1.1;
+  text-decoration:none;white-space:nowrap;
+  border:1px solid var(--line);color:var(--cream);background:transparent;
+  transition:background .2s,border-color .2s,color .2s,transform .15s;
+}
+.btn b{font-weight:800}
+.btn:hover{border-color:var(--gold);color:var(--cream)}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.btn.gold:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--bg)}
+.btn svg{width:17px;height:17px;flex-shrink:0}
+
+@media(max-width:860px){
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero-art{order:0;width:min(82%,420px);margin:0 auto}
+  .stamp{left:-16px;bottom:-16px;width:92px}
+  .stamp text{font-size:10.8px}
+  .kicker{font-size:14px}
+  h1 .q:first-child{margin-left:0}
+  .ca{max-width:none}
+}
+@media(max-width:480px){
+  .cta .btn{flex:1 1 auto}
+  .ca{padding:12px}
+  .ca-addr{font-size:13px}
+}
+
+/* hero entrance: the one orchestrated moment on the page */
+.in-1,.in-2,.in-3,.in-4,.in-5{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.in-2{animation-delay:.08s}.in-3{animation-delay:.18s}.in-4{animation-delay:.28s}.in-5{animation-delay:.38s}
+.slab{animation:slab 1s cubic-bezier(.2,.7,.2,1) both}
+.stamp{animation:pop .7s .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes slab{from{opacity:0;transform:scale(.94) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(56px,7.5vw,100px)}
+footer{margin-top:clamp(16px,3vw,32px)}
+.sec-head{max-width:760px;margin-bottom:clamp(32px,5vw,52px)}
+h2{
+  font-weight:800;font-size:clamp(38px,5.6vw,68px);line-height:.98;
+  letter-spacing:-.022em;font-variation-settings:"wdth" 100,"opsz" 96;text-wrap:balance;
+}
+html[lang="zh-CN"] h2{letter-spacing:0;line-height:1.12;font-size:clamp(32px,4.6vw,54px)}
+.sec-lede{
+  font-family:var(--read);font-size:clamp(18px,1.6vw,20.5px);line-height:1.6;
+  color:var(--read-c);margin-top:20px;max-width:36em;
+}
+html[lang="zh-CN"] .sec-lede{font-size:clamp(16px,1.4vw,18px);line-height:1.85}
+
+/* ---------- market ---------- */
+.mk{background:var(--panel);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.mk-head{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:20px clamp(18px,3vw,28px);
+}
+h2.mk-title,html[lang="zh-CN"] h2.mk-title{line-height:1.2;font-size:clamp(20px,2.2vw,24px);font-weight:800;letter-spacing:-.01em;font-variation-settings:"wdth" 100}
+.status{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;background:var(--bg-2);
+}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.status[data-state="live"]{color:var(--cream)}
+.status[data-state="live"] i{background:var(--up);box-shadow:0 0 0 0 rgba(134,207,143,.6);animation:ping 2s infinite}
+.status[data-state="wait"] i{background:var(--gold)}
+.status[data-state="err"] i{background:var(--down)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(134,207,143,.55)}70%{box-shadow:0 0 0 8px rgba(134,207,143,0)}100%{box-shadow:0 0 0 0 rgba(134,207,143,0)}}
+.mk-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line-soft);
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+}
+.stat{background:var(--panel);padding:20px clamp(16px,2vw,22px) 22px}
+.stat-k{font-size:13.5px;font-weight:500;color:var(--dim);margin-bottom:6px}
+.stat-v{
+  font-size:clamp(22px,2.3vw,28px);font-weight:700;letter-spacing:-.015em;
+  font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 100;color:var(--cream);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mk[data-state="pre"] .stat-v{color:var(--faint)}
+.stat-v.up{color:var(--up)}
+.stat-v.down{color:var(--down)}
+.mk-note{font-size:14.5px;color:var(--dim);padding:16px clamp(18px,3vw,28px) 18px}
+.chart{padding:0 clamp(10px,1.6vw,16px) clamp(10px,1.6vw,16px)}
+.chart iframe{
+  display:block;width:100%;height:clamp(420px,52vw,580px);border:0;border-radius:16px;background:var(--bg);
+}
+@media(max-width:1000px){.mk-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){
+  .mk-grid{grid-template-columns:repeat(2,1fr)}
+  .chart iframe{height:480px}
+}
+
+
+/* ---------- BTC rewards bar ---------- */
+.rbar{display:block;background:var(--gold);color:var(--bg);text-decoration:none;position:relative}
+.rbar:hover{color:var(--bg);background:var(--gold-hi)}
+.rbar-in{
+  max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);height:var(--bar-h);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:14.5px;line-height:1;white-space:nowrap;
+}
+.rbar-btc{
+  width:24px;height:24px;border-radius:50%;flex-shrink:0;
+  background:var(--bg);color:var(--gold);display:grid;place-items:center;
+  font-family:system-ui,sans-serif;font-weight:800;font-size:14px;
+}
+.rbar-txt{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rbar-txt strong{font-weight:800}
+.rbar-long{font-weight:500}
+.rbar-more{font-weight:700;flex-shrink:0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+@media(max-width:980px){.rbar-long{display:none}}
+@media(max-width:860px){:root{--bar-h:38px}.rbar-in{font-size:14px;gap:8px}}
+
+/* ---------- BTC rewards section ---------- */
+.rewards{padding-top:0}
+.rw{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(47,155,255,.4);border-radius:28px;
+  padding:clamp(24px,4.5vw,52px);
+  background:radial-gradient(ellipse 70% 90% at 100% 0%,rgba(47,155,255,.16),transparent 60%),var(--panel);
+}
+.rw-coin{
+  position:absolute;right:clamp(-40px,-2vw,-10px);top:clamp(-40px,-2vw,-10px);
+  width:clamp(140px,20vw,240px);aspect-ratio:1;border-radius:50%;
+  border:2px solid rgba(47,155,255,.35);color:rgba(243,186,47,.22);
+  display:grid;place-items:center;font-family:system-ui,sans-serif;font-weight:800;
+  font-size:clamp(70px,10vw,120px);pointer-events:none;
+}
+.rw .sec-head{position:relative;margin-bottom:clamp(26px,4vw,40px)}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,18px);counter-reset:f;position:relative}
+.flow li{counter-increment:f;background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.6vw,24px)}
+.flow li::before{
+  content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--gold);color:var(--bg);font-weight:800;font-size:16px;margin-bottom:14px;
+}
+.flow h3{font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px;font-variation-settings:"wdth" 100}
+.flow p{font-size:15.5px;color:var(--dim);line-height:1.6}
+.rw-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,30px) clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,40px);padding-top:clamp(24px,3.5vw,34px);border-top:1px solid var(--line)}
+.rw-notes > div{min-width:0}
+.rw-notes h4{font-size:16.5px;font-weight:800;margin-bottom:4px;color:var(--cream)}
+.rw-notes p{font-size:15.5px;color:var(--dim);line-height:1.6}
+@media(max-width:780px){.flow{grid-template-columns:minmax(0,1fr)}.rw-notes{grid-template-columns:minmax(0,1fr)}.rw-coin{width:110px;font-size:56px;right:-28px;top:-28px;opacity:.7}}
+
+/* ---------- proof ---------- */
+.dates{
+  list-style:none;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,24px);
+  padding:clamp(24px,3.5vw,36px);border:1px solid var(--line);border-radius:26px;background:var(--bg-2);
+}
+.dates::before{
+  content:"";position:absolute;left:clamp(24px,3.5vw,36px);right:clamp(24px,3.5vw,36px);
+  top:calc(clamp(24px,3.5vw,36px) + 19px);height:2px;background:var(--line);
+}
+.dt{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dt-dot{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  background:var(--bg-2);box-shadow:inset 0 0 0 2px var(--line);margin-bottom:10px;position:relative;
+}
+.dt-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--faint)}
+.dt.buddy .dt-dot{background:var(--gold);box-shadow:0 0 0 5px rgba(47,155,255,.18)}
+.dt.buddy .dt-dot::after{background:var(--bg)}
+.dt-dot img{width:100%;height:100%;object-fit:contain}
+.dt.buddy .dt-dot:has(img){background:transparent}
+.dt-dot:has(img)::after{display:none}
+.dt-when{font-size:15px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
+.dt.buddy .dt-when{color:var(--gold)}
+.dt-what{font-size:15.5px;line-height:1.45;color:var(--dim)}
+.dt.buddy .dt-what{color:var(--cream);font-weight:600}
+@media(max-width:780px){
+  .dates{grid-template-columns:minmax(0,1fr);gap:22px}
+  .dates::before{left:calc(clamp(24px,3.5vw,36px) + 19px);right:auto;top:clamp(24px,3.5vw,36px);bottom:clamp(24px,3.5vw,36px);width:2px;height:auto}
+  .dt{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;row-gap:2px}
+  .dt-dot{grid-row:span 2;margin:0}
+}
+
+.verify{
+  margin-top:clamp(20px,3vw,28px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;
+  border:1px solid rgba(47,155,255,.35);border-radius:26px;padding:clamp(22px,4vw,40px);
+  background:linear-gradient(160deg,rgba(47,155,255,.10),rgba(47,155,255,0) 55%),var(--panel);
+}
+.verify h3{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.015em;font-variation-settings:"wdth" 100;line-height:1.05}
+.verify p{font-family:var(--read);font-size:18px;line-height:1.6;color:var(--read-c);margin-top:12px}
+html[lang="zh-CN"] .verify p{font-size:16.5px;line-height:1.85}
+.tx{margin-top:20px;background:var(--bg);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px}
+.tx-k{display:block;font-size:12.5px;font-weight:600;color:var(--dim);margin-bottom:4px}
+.tx code{font-family:var(--mono);font-size:13px;color:var(--gold-hi);word-break:break-all;line-height:1.55}
+.verify-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.verify-actions .btn.done{border-color:var(--up);color:var(--up)}
+.shot{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.shot img{display:block;width:100%}
+.shot figcaption{font-size:13.5px;color:var(--dim);padding:12px 16px;border-top:1px solid var(--line-soft);line-height:1.5}
+@media(max-width:900px){.verify{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- story timeline ---------- */
+.tl{list-style:none;position:relative;--date-w:200px;--gut:56px}
+.tl::before{
+  content:"";position:absolute;top:8px;bottom:0;
+  left:calc(var(--date-w) + var(--gut)/2 - 1px);width:2px;
+  background:linear-gradient(var(--line) 85%,transparent);
+}
+.ev{display:grid;grid-template-columns:var(--date-w) minmax(0,1fr);min-width:0;column-gap:var(--gut);position:relative;padding-bottom:clamp(48px,6vw,72px)}
+.ev::before{
+  content:"";position:absolute;top:7px;left:calc(var(--date-w) + var(--gut)/2 - 7px);
+  width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--gold);
+}
+.ev-date{
+  position:sticky;top:calc(var(--nav-h) + var(--bar-h) + 24px);align-self:start;text-align:right;
+  font-size:16px;font-weight:700;color:var(--gold);line-height:1.3;padding-top:2px;
+}
+.ev-body{max-width:660px}
+.ev-body h3{
+  font-size:clamp(26px,2.8vw,34px);font-weight:800;line-height:1.08;letter-spacing:-.015em;
+  font-variation-settings:"wdth" 100;margin-bottom:16px;text-wrap:balance;
+}
+html[lang="zh-CN"] .ev-body h3{letter-spacing:0;line-height:1.25}
+.ev-body p{font-family:var(--read);font-size:clamp(17.5px,1.5vw,19.5px);line-height:1.7;color:var(--read-c);margin-bottom:16px}
+html[lang="zh-CN"] .ev-body p{font-size:clamp(16px,1.35vw,17.5px);line-height:1.9}
+.ev-body p strong{color:var(--cream);font-weight:600}
+.ev.key::before{background:var(--gold);box-shadow:0 0 0 5px rgba(47,155,255,.25)}
+.ev.key .ev-body{
+  background:linear-gradient(160deg,rgba(47,155,255,.13),rgba(47,155,255,.02) 60%);
+  border:1px solid rgba(47,155,255,.35);border-radius:22px;padding:clamp(20px,3vw,30px);max-width:700px;
+}
+.ev.key .ev-body h3{color:var(--gold)}
+.ev.key .ev-body p:last-child{margin-bottom:0}
+
+.qt{margin:26px 0;padding-left:22px;border-left:2px solid var(--gold);max-width:600px}
+.qt p{font-family:var(--read);font-style:italic;font-size:clamp(19px,1.8vw,22px)!important;line-height:1.5!important;color:var(--cream)!important;margin:0!important}
+html[lang="zh-CN"] .qt p{font-style:normal;font-size:clamp(16.5px,1.5vw,18.5px)!important;line-height:1.8!important}
+.qt cite{display:block;font-style:normal;font-size:14px;color:var(--dim);margin-top:10px}
+.src{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;text-decoration:none;margin:4px 0 16px;border-bottom:1px solid rgba(243,186,47,.4);padding-bottom:1px}
+.src:hover{border-color:var(--gold-hi)}
+.src svg{width:14px;height:14px}
+.ev .shot{margin:24px 0 20px;max-width:680px}
+.ev .shot figcaption a{word-break:break-all}
+
+@media(max-width:860px){
+  .tl{--date-w:0px;--gut:0px;padding-left:30px}
+  .tl::before{left:6px}
+  .ev{grid-template-columns:minmax(0,1fr)}
+  .ev::before{left:-30px;top:4px}
+  .ev-date{position:static;text-align:left;font-size:15px;margin-bottom:8px;padding-top:0}
+  .ev.key::before{left:-30px}
+}
+
+/* ---------- photos ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,17vw,230px);gap:14px;grid-auto-flow:dense}
+.ph.big{grid-column:span 2;grid-row:span 2}
+.ph.tall{grid-row:span 2}
+.ph.wide{grid-column:span 2}
+.ph{
+  display:block;width:100%;height:100%;position:relative;
+  border-radius:20px;overflow:hidden;background:var(--panel);cursor:zoom-in;
+  box-shadow:0 0 0 1px var(--line-soft);
+}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.035)}
+.ph-cap{
+  position:absolute;left:12px;bottom:12px;
+  font-size:13px;font-weight:600;color:var(--cream);
+  background:rgba(2,3,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:5px 11px;border-radius:999px;
+}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(130px,40vw,210px);gap:10px}.ph{border-radius:14px}.ph-cap{left:8px;bottom:8px;font-size:12px;padding:4px 9px}}
+
+.lb{
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;
+  background:rgba(3,4,10,.94);color:var(--cream);padding:0;
+}
+.lb::backdrop{background:rgba(3,4,10,.94)}
+.lb[open]{display:grid;place-items:center}
+.lb figure{max-width:min(92vw,1100px);max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb img{max-width:100%;max-height:78vh;border-radius:14px;display:block;object-fit:contain}
+.lb figcaption{font-size:15px;color:var(--dim)}
+.lb-btn{
+  position:absolute;width:48px;height:48px;border-radius:50%;
+  background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;
+}
+.lb-btn:hover{border-color:var(--gold)}
+.lb-btn svg{width:20px;height:20px}
+.lb-close{top:16px;right:16px}
+.lb-prev{left:16px;top:50%;transform:translateY(-50%)}
+.lb-next{right:16px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.lb-prev,.lb-next{top:auto;bottom:20px;transform:none}.lb-prev{left:calc(50% - 60px)}.lb-next{right:calc(50% - 60px)}}
+
+/* ---------- buy ---------- */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,20px);counter-reset:s}
+.steps li{
+  position:relative;padding:clamp(22px,3vw,30px);border-radius:24px;background:var(--panel);border:1px solid var(--line);
+  counter-increment:s;
+}
+.steps li::before{
+  content:counter(s);display:block;
+  font-size:64px;font-weight:800;line-height:.9;color:var(--gold);font-variation-settings:"wdth" 100;
+  margin-bottom:18px;
+}
+.steps h3{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px;font-variation-settings:"wdth" 100}
+.steps p{font-size:15.5px;color:var(--dim);line-height:1.6}
+@media(max-width:780px){
+  .steps{grid-template-columns:1fr}
+  .steps li{display:grid;grid-template-columns:52px 1fr;column-gap:14px}
+  .steps li::before{grid-row:span 2;font-size:52px;margin:0}
+}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line-soft);padding-block:clamp(36px,5vw,56px) calc(clamp(36px,5vw,56px) + env(safe-area-inset-bottom))}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.foot-brand img{width:42px;height:42px;display:block}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-links a{color:var(--dim);text-decoration:none;font-size:14.5px;font-weight:500}
+.foot-links a:hover{color:var(--gold)}
+.disclaimer{margin-top:26px;font-size:13px;color:var(--faint);max-width:640px;line-height:1.65}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .in-1,.in-2,.in-3,.in-4,.in-5,.slab,.stamp{animation:none;opacity:1;transform:none}
+  .stamp svg{animation:none}
+  .status i{animation:none!important}
+  .ph img{transition:none}
+}
+
+/* ---------- new: X banner + games (2026-11-16) ---------- */
+:root{--blue:#2F9BFF}
+.banner{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-bottom:1px solid var(--line-soft)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,32px);margin-top:36px}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.game-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#000}
+.game-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.game-shot:hover img{transform:scale(1.03)}
+.game-shot .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--bg);font-size:24px;box-shadow:0 0 0 8px rgba(47,155,255,.18),0 0 40px rgba(47,155,255,.35)}
+.game-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.game-body h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15}
+.game-tag{color:var(--blue);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.game-body p{color:var(--read-c);font-family:var(--read);font-size:17px;flex:1}
+.game-body .cta{margin-top:8px}
+@media (max-width:760px){.games{grid-template-columns:1fr}}
+.donate{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(18px,3vw,32px);margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 0 60px rgba(47,155,255,.10)}
+.donate-main{display:flex;flex-direction:column;gap:12px}
+.donate-main h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.donate-main p{color:var(--read-c);font-family:var(--read);font-size:17px}
+.donate-notes{list-style:none;display:grid;gap:14px;align-content:start}
+.donate-notes li{border-left:3px solid var(--blue);padding:4px 0 4px 14px;color:var(--dim);font-size:15px}
+.donate-notes strong{display:block;color:var(--cream)}
+@media (max-width:760px){.donate{grid-template-columns:1fr}}
+.olinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:32px}
+.olink{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-decoration:none;transition:border-color .2s,transform .2s}
+.olink:hover{border-color:var(--gold);transform:translateY(-2px)}
+.olink strong{color:var(--cream);font-size:17px}
+.olink span{color:var(--dim);font-size:14px}
+.memes{columns:4 220px;column-gap:14px;margin-top:32px}
+.meme{break-inside:avoid;margin:0 0 14px;position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.meme img{display:block;width:100%;height:auto;transition:transform .3s}
+.meme a:first-child:hover img{transform:scale(1.02)}
+.meme{display:flex;flex-direction:column}
+.meme figcaption{order:2}
+.meme-dl{order:3;align-self:flex-start;margin:4px 12px 12px;padding:5px 11px;border-radius:999px;background:rgba(2,3,8,.82);color:var(--cream);font-size:12.5px;font-weight:600;text-decoration:none;opacity:.92}
+.meme-dl:hover{background:var(--gold);color:var(--bg)}
+.meme figcaption{padding:8px 12px 0;font-size:13px;color:var(--dim)}
+.meme figcaption a{color:var(--gold)}
+.checker{margin-top:36px;padding:clamp(20px,3vw,30px);border:1px solid var(--line);border-radius:20px;background:var(--bg-2)}
+.checker h3{font-size:clamp(20px,2.2vw,26px)}
+.ck-sub{color:var(--dim);margin:6px 0 16px;font-size:15px}
+#checkForm{display:flex;gap:10px;flex-wrap:wrap}
+#ckAddr{flex:1 1 260px;min-width:0;padding:13px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--cream);font:500 14px var(--mono)}
+#ckAddr:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ck-result{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ck-result:empty{display:none}
+.ck-box{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.ck-box .k{color:var(--dim);font-size:13px}
+.ck-box .v{font-size:20px;font-weight:700;margin-top:2px}
+.ck-sub2{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-top:2px}
+.ck-msg{color:var(--dim);font-size:13px;margin-top:10px}
+@media(max-width:640px){.ck-result{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}
+.fact{display:flex;gap:14px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.fact .tick{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(134,207,143,.15);color:var(--up);font-weight:700}
+.fact h3{font-size:18px;margin-bottom:2px}
+.fact p{color:var(--dim);font-size:15px}
+@media(max-width:700px){.facts{grid-template-columns:1fr}}
+.faq{display:grid;gap:10px;margin-top:28px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:0 20px}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--read-c);font-family:var(--read);font-size:17px;padding:0 0 18px}
+.lb-wrap{margin-top:40px}
+.lb-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lb-head h3{font-size:clamp(22px,2.4vw,28px)}
+.lb-grid{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,24px);margin-top:18px}
+.lb-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.lb-card.winners{background:linear-gradient(160deg,rgba(47,155,255,.12),var(--panel) 55%);border-color:rgba(47,155,255,.45)}
+.lb-card h4{font-size:20px;margin:4px 0 14px}
+.podium,.lb-list{list-style:none;display:grid;gap:8px}
+.podium li,.lb-list li{display:grid;grid-template-columns:34px 1fr auto auto;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg-2)}
+.podium .medal{font-size:22px}
+.podium .who,.lb-list .who{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podium .amt,.lb-list .amt{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.podium .prize{color:var(--up);font-weight:700;min-width:40px;text-align:right}
+.lb-list .rk{color:var(--dim);font-weight:700;text-align:center}
+.lb-list .when{color:var(--faint);font-size:12px;text-align:right;min-width:62px}
+.lb-list .lb-empty{display:block;color:var(--dim);background:none;padding:6px 0}
+.lb-note{color:var(--dim);font-size:13px;margin-top:12px}
+@media(max-width:820px){.lb-grid{grid-template-columns:1fr}}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.tg{background:#229ED9;border-color:#229ED9;color:#fff}
+.btn.tg:hover{background:#1c8cc2;border-color:#1c8cc2;color:#fff}
+</style>
+<link rel="stylesheet" href="future.min.css?v=102">
+<style>.bl-logo{width:56px!important;height:56px!important;border-radius:50%;box-shadow:0 0 0 2px #f2a81d,0 0 12px rgba(242,168,29,.45)}@media(max-width:640px){.bl-logo{width:46px!important;height:46px!important}}</style><style id="pf-css">#fxSky i.cl{display:none!important}
+#fxBoot2.out{transition:opacity .25s,visibility .25s!important}
+#fxBoot2.out .b2{opacity:0!important;transition:opacity .15s}
+.bnr-hud span{white-space:nowrap}
+nav.pagebar a[href*="play"]:not(.on):not([aria-current]),nav.pagebar a[href*="block"]:not(.on):not([aria-current]){display:none!important}
+.pf-home nav.fx-secbar{display:none!important}
+.pf-home .hero-in>.hero-copy{order:-1}
+.pf-home .hero-in>.hero-art{margin-top:64px}
+.pf-home .hero-copy a.fx-ring{display:none!important}
+.pf-home .fx-stats>div:has(b[data-src="sPrice"]),.pf-home .fx-stats>div:has(b[data-src="sMcap"]){display:none!important}
+.pf-home .fx-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pf-stale{display:none!important}
+footer{padding-bottom:150px!important}
+.pf-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style><script>if(/^\/(index(\.html)?)?$/.test(location.pathname))document.documentElement.classList.add('pf-home')</script></head>
+<body class="page-story"><h1 class="pf-sr">Proof</h1>
+<!--boot-->
+<style>#fxBoot2{position:fixed;inset:0;z-index:99999;background:radial-gradient(60% 50% at 50% 42%,rgba(243,186,47,.16),transparent 70%),radial-gradient(80% 60% at 50% 100%,rgba(63,224,255,.12),transparent 70%),#00010A;display:grid;place-items:center;transition:opacity .7s,visibility .7s;cursor:pointer;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden}
+#fxBoot2.out{opacity:0;visibility:hidden}
+#fxBoot2 .b2{width:min(560px,88vw);text-align:center}
+#fxBoot2 .b2c{position:relative;width:150px;height:150px;margin:0 auto 22px}
+#fxBoot2 .b2c img{position:absolute;inset:15px;width:120px;height:120px;border-radius:50%;box-shadow:0 0 50px rgba(243,186,47,.85),0 0 120px rgba(243,186,47,.35);animation:b2f 2.4s ease-in-out infinite}
+#fxBoot2 .b2c:before,#fxBoot2 .b2c:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(63,224,255,.75);animation:b2s 6s linear infinite}
+#fxBoot2 .b2c:after{inset:-14px;border:1px solid rgba(243,186,47,.5);border-top-color:#F3BA2F;animation-duration:1.6s}
+#fxBoot2 .b2k{font-size:12px;letter-spacing:.32em;color:#3FE0FF;margin-bottom:6px}
+#fxBoot2 .b2t{font:900 clamp(34px,9vw,58px)/1 system-ui,-apple-system,sans-serif;letter-spacing:.02em;background:linear-gradient(180deg,#FFE08A,#F3BA2F 60%,#C98A00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(243,186,47,.5));margin-bottom:18px}
+#fxBoot2 pre{margin:0 auto;text-align:left;display:inline-block;min-height:10.8em;font:inherit;font-size:clamp(11.5px,3.1vw,14px);line-height:1.8;color:#3FE0FF;text-shadow:0 0 10px rgba(63,224,255,.7);white-space:pre-wrap}
+#fxBoot2 .b2bar{height:4px;background:rgba(63,224,255,.15);margin:16px auto 0;border-radius:4px;overflow:hidden;width:min(420px,80vw)}
+#fxBoot2 .b2bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3FE0FF,#F3BA2F);box-shadow:0 0 14px #3FE0FF;transition:width 3.6s linear}
+#fxBoot2 .b2h{margin-top:14px;font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.55);animation:b2b 1.4s steps(2) infinite}
+@keyframes b2f{50%{transform:translateY(-8px)}}@keyframes b2s{to{transform:rotate(360deg)}}@keyframes b2b{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){#fxBoot2 *{animation:none!important}}
+</style>
+<script>(function(){try{
+var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};if(n.type==='back_forward')return;
+var r=document.referrer,inside=false;try{inside=!!r&&new URL(r).host===location.host}catch(e){}if(inside&&n.type!=='reload')return;
+var L='en';try{L=localStorage.getItem('buddy-lang')||'en'}catch(e){}
+var T={en:['> CONNECTING TO BITCOIN MAINNET','> LOCATING BLOCK 299,825 ........ OK','> DECODING OP_RETURN ............. OK','> "Buddy is the best dog in the world"','> BRIDGING TO BNB CHAIN .......... OK','> $BUDDY ONLINE ✓'],zh:['> 正在连接比特币主网','> 定位区块 299,825 ........ 完成','> 解码 OP_RETURN ............. 完成','> "Buddy is the best dog in the world"','> 桥接到 BNB 链 .......... 完成','> $BUDDY 已上线 ✓']};
+var day=new Date().toDateString(),quick=false;try{quick=localStorage.getItem('fxBootDay')===day;localStorage.setItem('fxBootDay',day)}catch(e){}
+var lines=T[L]||T.en;if(quick)lines=[lines[0],lines[3],lines[5]];var DUR=quick?1600:4000,STEP=quick?380:520;
+var hint={zh:'点击进入',es:'TOCA PARA ENTRAR',pt:'TOQUE PARA ENTRAR'}[L]||'TAP TO ENTER',kick={zh:'第一只链上狗狗',es:'EL PRIMER PERRO CRIPTO',pt:'O PRIMEIRO CACHORRO CRIPTO'}[L]||'THE FIRST CRYPTO DOG';
+var b=document.createElement('div');b.id='fxBoot2';b.setAttribute('aria-hidden','true');
+b.innerHTML='<div class="b2"><div class="b2c"><img src="img/coin-256.webp?v=20261126" alt=""></div><div class="b2k">'+kick+'</div><div class="b2t">$BUDDY</div><pre></pre><div class="b2bar"><i></i></div><div class="b2h">'+hint+'</div></div>';
+document.body.appendChild(b);var de=document.documentElement,ov=de.style.overflow;de.style.overflow='hidden';
+var pre=b.querySelector('pre'),i=0,gone=false;
+requestAnimationFrame(function(){requestAnimationFrame(function(){var bi=b.querySelector('.b2bar i');bi.style.transitionDuration=(DUR-400)+'ms';bi.style.width='100%'})});
+var t=setInterval(function(){if(i<lines.length)pre.textContent+=(i?'\n':'')+lines[i++];else clearInterval(t)},STEP);
+function done(){if(gone)return;gone=true;clearInterval(t);b.classList.add('out');de.style.overflow=ov;setTimeout(function(){b.remove()},800)}
+setTimeout(done,DUR);b.addEventListener('click',done);addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')done()});
+}catch(e){}})();</script>
+<!--/boot-->
+
+<canvas id="fxStars" aria-hidden="true"></canvas>
+
+<header class="nav" id="top">
+  <a class="rbar" href="rewards.html">
+    <span class="rbar-in">
+      <span class="rbar-btc" aria-hidden="true">₿</span>
+      <span class="rbar-txt"><strong data-i18n="rb.main">Hold $BUDDY, earn Bitcoin.</strong> <span class="rbar-long" data-i18n="rb.long">Part of every buy and sell is swapped into BTCB and sent to holders automatically.</span></span>
+      <span class="rbar-more" data-i18n="rb.more">How it works</span>
+    </span>
+  </a>
+  <div class="nav-in">
+    <a class="brand" href="index.html"><img src="/brand/logo-face-1x.webp" alt="" width="56" height="56" srcset="/brand/logo-face-1x.webp 1x, /brand/logo-face-2x.webp 2x, /brand/logo-face-3x.webp 3x" class="bl-logo">$BUDDY</a>
+    <nav class="links" id="navLinks" aria-label="Sections">
+      <a href="rewards.html" data-i18n="nav.rewards">BTC rewards</a>
+      <a href="rewards.html#market" data-i18n="nav.market">Chart</a>
+      <a href="#proof" data-i18n="nav.proof">Proof</a>
+      <a href="block.html" class="nav-live" data-i18n="nav.block">⚡ Live block</a>
+      <a href="/ambassadors" class="nav-amb">🐾 Ambassadors</a><a href="story.html" data-i18n="nav.story">Story</a>
+      <a href="story.html#photos" data-i18n="nav.photos">Photos</a>
+      <a href="play.html" data-i18n="nav.games">Games</a>
+      <a href="memes.html" data-i18n="nav.memes">Memes</a>
+      <a href="story.html#donate" data-i18n="nav.donate">Donate</a>
+      <a href="index.html#buy" data-i18n="nav.buy">How to buy</a>
+      <a href="index.html#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    
+    <div class="lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span class="sr" data-i18n="nav.menu">Menu</span></button>
+  </div>
+</header>
+
+<nav class="pagebar" aria-label="Site pages"><div class="pb-in"><a href="index.html"><span aria-hidden="true">🏠</span> <b data-i18n="pb.home">Home</b></a><a href="rewards.html"><span aria-hidden="true">₿</span> <b data-i18n="nav.rewards">BTC rewards</b></a><a href="play.html"><span aria-hidden="true">🎮</span> <b data-i18n="nav.play">Play</b></a><a href="story.html"><span aria-hidden="true">📖</span> <b data-i18n="nav.story">Story</b></a><a href="memes.html"><span aria-hidden="true">😂</span> <b data-i18n="nav.memes">Memes</b></a><a href="/ambassadors" style="border-color:#F3BA2F;color:#F3BA2F"><span aria-hidden="true">🐾</span> <b>Ambassadors</b></a><a href="contest"><span aria-hidden="true">🏆</span> <b>Contest</b></a><a href="proof.html" aria-current="page"><span aria-hidden="true">⛓</span> <b data-i18n="nav.proof">Proof</b></a><a href="block.html"><span aria-hidden="true">⚡</span> <b data-i18n="pb.block">Live block</b></a></div></nav>
+
+<main>
+<div class="wrap fx-storyhead"><a class="btn" href="index.html" data-i18n="fx.back">← Back to home</a></div>
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="pr.h">Bitcoin’s first dog.</h2>
+      <p class="sec-lede" data-i18n="pr.lede">Buddy was on Bitcointalk asking for his bitcoins six weeks before Dogecoin launched. A few months later, somebody wrote him into the blockchain itself. Every date here is public, and you can check all of them.</p>
+      <p><a class="btn gold" href="block.html" data-i18n="lb.cta">⚡ Watch block 299,825 decode live</a></p>
+    </div>
+
+    <ol class="dates">
+      <li class="dt buddy"><span class="dt-dot"><img src="img/coin-256.webp?v=20261126" alt="" width="40" height="40" loading="lazy"></span><span class="dt-when" data-i18n="pr.d0">June 2013</span><span class="dt-what" data-i18n="pr.w0">Alexandra adopts Buddy</span></li>
+      <li class="dt buddy"><span class="dt-dot"><img src="img/coin-256.webp?v=20261126" alt="" width="40" height="40" loading="lazy"></span><span class="dt-when" data-i18n="pr.d1">Oct 25, 2013</span><span class="dt-what" data-i18n="pr.w1">“Buddy wants his Bitcoins” goes up on Bitcointalk</span></li>
+      <li class="dt logo"><span class="dt-dot"><img src="img/doge-128.png" alt="Dogecoin logo" width="40" height="40" loading="lazy"></span><span class="dt-when" data-i18n="pr.d2">Dec 6, 2013</span><span class="dt-what" data-i18n="pr.w2">Dogecoin launches</span></li>
+      <li class="dt buddy"><span class="dt-dot"><img src="img/coin-256.webp?v=20261126" alt="" width="40" height="40" loading="lazy"></span><span class="dt-when" data-i18n="pr.d3">May 9, 2014</span><span class="dt-what" data-i18n="pr.w3">Buddy is written into Bitcoin block 299,825</span></li>
+      <li class="dt logo"><span class="dt-dot"><img src="img/bitcat.svg" alt="Bitcat" width="40" height="40" loading="lazy"></span><span class="dt-when" data-i18n="pr.d4">Sep 28, 2014</span><span class="dt-what" data-i18n="pr.w4">Bitcat, the first cat, shows up in block 322,917</span></li>
+    </ol>
+
+    <div class="verify">
+      <div>
+        <h3 data-i18n="pr.vh">Check it yourself</h3>
+        <p data-i18n="pr.vp">Open the transaction on any Bitcoin explorer and look at the decoded OP_RETURN. It reads “Buddy is the best dog in the world.” It has been sitting there in public since May 2014.</p>
+        <div class="tx">
+          <span class="tx-k" data-i18n="pr.txk">Transaction ID</span>
+          <code id="txId">95156dbb48e957754a1fff53ccb9604ee5592dfdd2f117aa37baf635261ef93a</code>
+        </div>
+        <div class="verify-actions">
+          <a class="btn gold" href="https://www.blockchain.com/explorer/transactions/btc/95156dbb48e957754a1fff53ccb9604ee5592dfdd2f117aa37baf635261ef93a" target="_blank" rel="noopener" data-i18n="pr.verify">Verify on Blockchain.com</a>
+          <button class="btn" type="button" id="txCopy" data-i18n="pr.copytx">Copy transaction ID</button>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="img/live/blockchain-transaction.png" width="680" height="424" loading="lazy" alt="Blockchain.com showing the May 9, 2014 transaction in block 299,825 with the decoded OP_RETURN reading Buddy is the best dog in the world" data-i18n-alt="alt.tx">
+        <figcaption data-i18n="pr.cap">Block 299,825, May 9, 2014. The decoded OP_RETURN reads “Buddy is the best dog in the world.”</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec pe-sec" id="alex">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="pe.ah">Buddy’s owner is with us.</h2>
+      <p class="sec-lede" data-i18n="pe.al">Alexandra, Buddy’s owner, supports $BUDDY on BNB Chain. Every item below is her own public post, or ours sharing it, so you can open each one and check.</p>
+    </div>
+    <ol class="pe-grid">
+      <li class="pe-card bt">
+        <div class="pe-meta"><span class="pe-src">Bitcointalk</span><span class="pe-date">Sep 12, 2026</span></div>
+        <h4 data-i18n="pe.c1t">Alexandra backs $BUDDY in her original 2013 thread</h4>
+        <p data-i18n="pe.c1b">Posting as Icicle2 in the same “Buddy wants his Bitcoins” thread, she writes that she is supporting the team and the cause, asks people to “check them out &amp; support”, and posts our BNB contract address: <code class="pe-ca">0x4e0026b2…f87777</code>.</p>
+        <a class="pe-link" href="https://bitcointalk.org/index.php?topic=317729.msg67135543#msg67135543" target="_blank" rel="noopener"><span data-i18n="pe.c1l">Read reply #86 on Bitcointalk</span> ↗</a>
+      </li>
+      <li class="pe-card x">
+        <div class="pe-meta"><span class="pe-src">X · @1c1cl3</span><span class="pe-date">Sep 11, 2026</span></div>
+        <h4 data-i18n="pe.c2t">“Hi everyone, Alex here. I’m Buddy’s owner.”</h4>
+        <p data-i18n="pe.c2b">On her own X account she introduces herself as Buddy’s owner, quotes the @BuddyonBNB article about his story, and says “We relaunched” and “We stand tall with Buddy”.</p>
+        <a class="pe-link" href="https://x.com/1c1cl3/status/2098553358365704202" target="_blank" rel="noopener"><span data-i18n="pe.c2l">Open Alexandra’s post</span> ↗</a>
+      </li>
+      <li class="pe-card x">
+        <div class="pe-meta"><span class="pe-src">X · @1c1cl3</span><span class="pe-date">Sep 12, 2026</span></div>
+        <h4 data-i18n="pe.c3t">She confirms the Bitcointalk post is hers</h4>
+        <p data-i18n="pe.c3b">Alexandra explains she posted as icicle and later Icicle2, that she got her old Icicle2 account back, and links to her new reply in the 2014 thread.</p>
+        <a class="pe-link" href="https://x.com/1c1cl3/status/2098590985831768312" target="_blank" rel="noopener"><span data-i18n="pe.c3l">Open Alexandra’s post</span> ↗</a>
+      </li>
+      <li class="pe-card x">
+        <div class="pe-meta"><span class="pe-src">X · @BuddyonBNB</span><span class="pe-date">Sep 11, 2026</span></div>
+        <h4 data-i18n="pe.c4t">Pinned on @BuddyonBNB</h4>
+        <p data-i18n="pe.c4b">Our pinned post shares Alexandra’s return to her original Bitcointalk thread, with our contract.</p>
+        <a class="pe-link" href="https://x.com/BuddyonBNB/status/2098591474401333293" target="_blank" rel="noopener"><span data-i18n="pe.c4l">Open the pinned post</span> ↗</a>
+      </li>
+      <li class="pe-card x">
+        <div class="pe-meta"><span class="pe-src">X · @1c1cl3</span><span class="pe-date">Sep 15, 2026</span></div>
+        <h4 data-i18n="pe.c5t">BUDDY × Animal Rescue Corps</h4>
+        <p data-i18n="pe.c5b">The $BUDDY team donated $700 more in BTC to Animal Rescue Corps, bringing our total to $2,400. Alexandra shared it after visiting ARC, and mentions the BNB Chain relaunch and the BTC rewards for holders.</p>
+        <a class="pe-link" href="https://x.com/1c1cl3/status/2099715835015082337" target="_blank" rel="noopener"><span data-i18n="pe.c5l">Open Alexandra’s post</span> ↗</a>
+      </li>
+    </ol>
+    <div class="pe-ca-box">
+      <span class="pe-ca-k" data-i18n="pe.cak">The contract Alexandra posted</span>
+      <code>0x4e0026b2a27f60cd7ed8bb71f9489501b1f87777</code>
+      <div class="pe-ca-act"><a class="btn gold" href="https://bscscan.com/token/0x4e0026b2a27f60cd7ed8bb71f9489501b1f87777" target="_blank" rel="noopener" data-i18n="pe.cab1">Check it on BscScan ↗</a><a class="btn" href="https://bitcointalk.org/index.php?topic=317729.msg67135543#msg67135543" target="_blank" rel="noopener" data-i18n="pe.cab2">See it in her post ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pe-sec" id="record">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="pe.rh">The record, link by link.</h2>
+      <p class="sec-lede" data-i18n="pe.rl">Buddy’s story was posted as it happened, from 2013 on. These are the original sources.</p>
+    </div>
+    <ol class="pe-grid">
+      <li class="pe-card bt">
+        <div class="pe-meta"><span class="pe-src">Bitcointalk</span><span class="pe-date">Early 2013</span></div>
+        <h4 data-i18n="pe.c6t">Locked out the first time</h4>
+        <p data-i18n="pe.c6b">Alexandra’s 2013 thread about losing access to her Intersango account, months before Buddy’s story went public.</p>
+        <a class="pe-link" href="https://bitcointalk.org/index.php?topic=159071.0" target="_blank" rel="noopener"><span data-i18n="pe.c6l">Read the 2013 thread</span> ↗</a>
+      </li>
+      <li class="pe-card x">
+        <div class="pe-meta"><span class="pe-src">X · @1c1cl3</span><span class="pe-date">Oct 22, 2013</span></div>
+        <h4 data-i18n="pe.c7t">“Dog needs an op”</h4>
+        <p data-i18n="pe.c7b">Her tweet to Amir Taaki the day she was locked out for good: the dog needs an operation and her Intersango login has failed again.</p>
+        <a class="pe-link" href="https://x.com/1c1cl3/status/392804105153806337" target="_blank" rel="noopener"><span data-i18n="pe.c7l">Open the 2013 tweet</span> ↗</a>
+      </li>
+      <li class="pe-card bt">
+        <div class="pe-meta"><span class="pe-src">Bitcointalk</span><span class="pe-date">Oct 25, 2013</span></div>
+        <h4 data-i18n="pe.c8t">“Buddy wants his Bitcoins”</h4>
+        <p data-i18n="pe.c8b">The original plea, still up on Bitcointalk, six weeks before Dogecoin launched.</p>
+        <a class="pe-link" href="https://bitcointalk.org/index.php?topic=317729.msg3407040#msg3407040" target="_blank" rel="noopener"><span data-i18n="pe.c8l">Read the original post</span> ↗</a>
+      </li>
+      <li class="pe-card btc">
+        <div class="pe-meta"><span class="pe-src">Bitcoin</span><span class="pe-date">May 9, 2014</span></div>
+        <h4 data-i18n="pe.c9t">Block 299,825</h4>
+        <p data-i18n="pe.c9b">The transaction whose OP_RETURN reads “Buddy is the best dog in the world”. Check it on any Bitcoin explorer.</p>
+        <a class="pe-link" href="https://www.blockchain.com/explorer/transactions/btc/95156dbb48e957754a1fff53ccb9604ee5592dfdd2f117aa37baf635261ef93a" target="_blank" rel="noopener"><span data-i18n="pe.c9l">View the transaction</span> ↗</a>
+      </li>
+      <li class="pe-card x">
+        <div class="pe-meta"><span class="pe-src">X · @1c1cl3</span><span class="pe-date">Aug 22, 2026</span></div>
+        <h4 data-i18n="pe.c10t">“Yes, that was me!”</h4>
+        <p data-i18n="pe.c10b">Alexandra shares that the stranger who sent 51 BTC after Buddy’s surgery also wrote the 2014 message. He has asked to stay anonymous, and the team respects that.</p>
+        <a class="pe-link" href="https://x.com/1c1cl3/status/2091252732304761043" target="_blank" rel="noopener"><span data-i18n="pe.c10l">Read Alexandra’s post</span> ↗</a>
+      </li>
+    </ol>
+    <p class="pe-more" data-i18n="pe.more">Want the full story in order? <a href="story.html">Read Buddy’s story →</a></p>
+  </div>
+</section>
+
+<section class="sec" id="safety">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="sf.h">The liquidity can’t be pulled.</h2>
+      <p class="sec-lede" data-i18n="sf.lede">These are on-chain facts, not promises. Check every one of them yourself on BscScan. Like any token, $BUDDY’s price can still go up and down as people buy and sell.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="tick">✓</span><div><h3 data-i18n="sf.h1">Ownership renounced</h3><p data-i18n="sf.p1">The contract’s owner is the zero address, so nobody can use owner-only functions.</p></div></div>
+      <div class="fact"><span class="tick">✓</span><div><h3 data-i18n="sf.h2">Liquidity burned</h3><p data-i18n="sf.p2">All of the PancakeSwap LP tokens were sent to the dead address. The liquidity can’t be pulled.</p></div></div>
+      <div class="fact"><span class="tick">✓</span><div><h3 data-i18n="sf.h3">Fixed supply</h3><p data-i18n="sf.p3">1,000,000,000 BUDDY. More than 8 million have already been burned.</p></div></div>
+      <div class="fact"><span class="tick">✓</span><div><h3 data-i18n="sf.h4">Community-run</h3><p data-i18n="sf.p4">DexScreener approved the Community Takeover on October 16, 2026.</p></div></div>
+    </div>
+    <div class="cta" style="margin-top:24px">
+      <a class="btn" href="https://bscscan.com/token/0x4e0026b2a27f60cd7ed8bb71f9489501b1f87777" target="_blank" rel="noopener" data-i18n="sf.b1">Token on BscScan</a>
+      <a class="btn" href="https://bscscan.com/token/0xF0cA0A1dcd9fC30Ad5570E1882a483F8E4cAfBB6#balances" target="_blank" rel="noopener" data-i18n="sf.b2">LP holders on BscScan</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec pe-sec" id="tokenomics">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="tk.h">Tokenomics, on-chain.</h2>
+      <p class="sec-lede" data-i18n="tk.lede">Simple and on-chain. Every number below is read straight from the $BUDDY contracts on BNB Chain, and you can check each one yourself.</p>
+    </div>
+        <div class="tk-stats">
+          <div class="tk-stat"><b>1B</b><span data-i18n="tk.s1">Total supply: 1,000,000,000, fixed forever</span></div>
+          <div class="tk-stat"><b>1%</b><span data-i18n="tk.s2">Buy tax</span></div>
+          <div class="tk-stat"><b>2%</b><span data-i18n="tk.s3">Sell tax</span></div>
+          <div class="tk-stat"><b>BTCB</b><span data-i18n="tk.s4">Rewards paid in Bitcoin on BNB Chain</span></div>
+        </div>
+        <h3 class="tk-h" data-i18n="tk.sh">Where the tax goes</h3>
+        <div class="tk-bar" role="img" aria-label="65% BTCB rewards to holders, 25% marketing, 10% liquidity"><i style="width:65%"></i><i style="width:25%"></i><i style="width:10%"></i></div>
+        <ul class="tk-legend">
+          <li><span class="tk-dot d1"></span><b>65%</b> <span data-i18n="tk.l1">BTCB rewards, shared between all holders by how much $BUDDY they hold</span></li>
+          <li><span class="tk-dot d2"></span><b>25%</b> <span data-i18n="tk.l2">Marketing: listings, campaigns, community and growth</span></li>
+          <li><span class="tk-dot d3"></span><b>10%</b> <span data-i18n="tk.l3">Added to the PancakeSwap liquidity pool, making it deeper over time</span></li>
+        </ul>
+        <ul class="tk-facts">
+          <li data-i18n="tk.f1">✓ Ownership renounced: the token contract’s owner is the zero address.</li>
+          <li data-i18n="tk.f2">✓ Liquidity burned: the PancakeSwap LP tokens were sent to the dead address.</li>
+          <li data-i18n="tk.f3">✓ More than 8 million $BUDDY already burned.</li>
+          <li data-i18n="tk.f4">✓ Launched on flap.sh, now trading on PancakeSwap (BNB Chain).</li>
+          <li data-i18n="tk.f5">✓ No staking and no claiming: BTCB is sent to holders automatically as volume builds up.</li>
+        </ul>
+        <div class="tk-cta"><a class="btn gold" href="https://bscscan.com/token/0x4e0026b2a27f60cd7ed8bb71f9489501b1f87777" target="_blank" rel="noopener" data-i18n="tk.b1">Check the contract on BscScan ↗</a></div>
+  </div>
+</section>
+
+<div hidden aria-hidden="true" class="fx-stubs"><div id="caBox"></div><button id="caBtn"></button><span id="caCopy"></span><span id="caHead"></span><a id="caScan"></a><span id="caTail"></span><div id="chartFrame"></div><div id="chartWrap"></div><form id="checkForm"></form><input id="ckAddr"><div id="ckMsg"></div><div id="ckResult"></div><ol id="lbList"></ol><div id="mk"></div><p id="mkNote"></p><span id="mkStatus"></span><span id="mkStatusText"></span><div id="sChange"></div><a id="xBtn"></a></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand"><img src="img/coin-256.webp?v=20261126" alt="" width="40" height="40" loading="lazy"><span data-i18n="ft.tag">$BUDDY, The First Dog On Chain since block 299,825</span></div>
+      <nav class="foot-links" aria-label="Links">
+        <a href="press.html" data-i18n="ft.press">Press kit</a>
+        <a href="privacy.html" data-i18n="ft.priv">Privacy &amp; disclaimer</a>
+        <a href="https://x.com/buddyonbnb" target="_blank" rel="noopener">X @buddyonbnb</a>
+        <a href="https://x.com/i/communities/2017842188869063084" target="_blank" rel="noopener" data-i18n="ft.comm">Community</a>
+        <a href="https://t.me/OfficialBuddyonBnB" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://discord.gg/WUdUSKSVY" target="_blank" rel="noopener">Discord</a>
+        <a href="https://www.instagram.com/buddyonbnb/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@buddyonbnb1" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@BuddyonBNB" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.coingecko.com/en/coins/buddy-first-crypto-dog-price" target="_blank" rel="noopener">CoinGecko</a>
+        <a href="https://moontok.io/en/bsc/0xf0ca0a1dcd9fc30ad5570e1882a483f8e4cafbb6" target="_blank" rel="noopener">Moontok</a>
+        <a href="https://coinsniper.net/coin/94675" target="_blank" rel="noopener">CoinSniper</a>
+        <a href="https://x.com/1c1cl3" target="_blank" rel="noopener" data-i18n="ft.owner">Buddy’s owner</a>
+        <a id="footChart" href="https://dexscreener.com/bsc/0xf0ca0a1dcd9fc30ad5570e1882a483f8e4cafbb6" target="_blank" rel="noopener">DexScreener</a>
+        <a id="footScan" href="https://bscscan.com/token/0x4e0026b2a27f60cd7ed8bb71f9489501b1f87777" target="_blank" rel="noopener">BscScan</a>
+        <a href="https://www.blockchain.com/explorer/transactions/btc/95156dbb48e957754a1fff53ccb9604ee5592dfdd2f117aa37baf635261ef93a" target="_blank" rel="noopener" data-i18n="ft.proof">On-chain proof</a>
+      </nav>
+    </div>
+    <p class="disclaimer" data-i18n="ft.disc">$BUDDY is a community meme coin. BTCB rewards come from trading tax, depend entirely on volume and are not guaranteed. Nothing on this site is financial advice. Do your own research and never put in more than you can afford to lose.</p>
+    <p class="disclaimer"><a href="privacy.html" data-i18n="ft.discmore">Read the full disclaimer and privacy policy →</a></p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo">
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- config ---------------- */
+  var CFG = window.BUDDY || {};
+  var CA = String(CFG.ca || '').trim();
+  var CA_OK = /^0x[a-fA-F0-9]{40}$/.test(CA);
+  if (CA && !CA_OK) console.warn('[BUDDY] That contract address does not look right. It should be 0x followed by 40 characters:', CA);
+  var DEX = String(CFG.dexscreener || '').trim();
+  var DEX_OK = /^https:\/\/(www\.)?dexscreener\.com\//i.test(DEX);
+  var TX = '95156dbb48e957754a1fff53ccb9604ee5592dfdd2f117aa37baf635261ef93a';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------------- translations ---------------- */
+  var ZH = {
+    'pb.home': '首页',
+    'pb.block': '实时区块',
+    'nav.story': '故事',
+    'fx.readstory': '阅读完整故事',
+    'fx.storymeta': '12 个章节 · 照片 · Bitcointalk 帖子 · 约 8 分钟',
+    'fx.back': '← 返回首页',
+    'lb.cta': '⚡ 观看区块 299,825 实时解码',
+    'btn.tg': '加入 Telegram',
+    'lb.ln': '数据直接来自游戏排行榜。比赛成绩在团队核查之前均未经验证。',
+    'lb.load': '排行榜加载中…',
+    'lb.lh': '当前前 10 名',
+    'lb.lt': '实时 · 历史总榜',
+    'lb.wn': '每位玩家取最佳成绩，以排行榜服务器收到成绩的时间为准。截止时间之后提交的成绩不计入。',
+    'lb.wh': '官方获奖者',
+    'lb.wt': '第 1 届比赛 · 2026 年 11 月 13 日（周五）美东时间中午 12 点结束',
+    'lb.play': '去挑战',
+    'lb.h': 'Buddy Jump 排行榜',
+    'fq.a8': '不是。$BUDDY 是没有内在价值的 meme 币，价格可能快速下跌。只用你亏得起的钱。',
+    'fq.q8': '$BUDDY 是投资吗？',
+    'fq.a7': '一位匿名的早期比特币用户，也就是在 Buddy 手术后给 Alexandra 送来 51 BTC 的那个人。他在 2026 年确认了这件事，并希望保持匿名，请不要试图找出他。',
+    'fq.q7': '第 299,825 号区块里的话是谁写的？',
+    'fq.a6': '由社区运营。长期持有人接手了项目，DexScreener 于 2026 年 10 月 16 日批准了社区接管。合约没有所有者，任何人都无法修改。',
+    'fq.q6': '$BUDDY 由谁运营？',
+    'fq.a5': '完全取决于交易量。交易多的日子分得多，交易少的日子分得少。没有固定数额，也没有任何保证。',
+    'fq.q5': '我能赚多少？',
+    'fq.a4': '大多数钱包会隐藏你还没添加的代币。用地址 0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c 添加 BTCB，或者用本页的“查询你的分红”。',
+    'fq.q4': '钱包里看不到 BTCB？',
+    'fq.a3': '不需要。随着交易量累积，奖励会自动发放，你无法自己领取。',
+    'fq.q3': '需要质押或领取吗？',
+    'fq.a2': '按每位持有人的 $BUDDY 持仓比例分配。持有越多，份额越大。',
+    'fq.q2': 'BTCB 分红怎么分？',
+    'fq.a1': 'BTCB 是币安在 BNB 链上发行的比特币，与 BTC 按 1:1 锚定。你可以持有、兑换，也可以转到交易所提现成 BTC。',
+    'fq.q1': 'BTCB 是什么？',
+    'fq.h': '常见问题',
+    'nav.faq': '常见问题',
+    'pe.more': '想按顺序看完整的故事？<a href="story.html">阅读 Buddy 的故事 →</a>',
+    'pe.cab2': '在她的帖子里查看 ↗',
+    'pe.cab1': '在 BscScan 上查看 ↗',
+    'pe.cak': 'Alexandra 贴出的合约',
+    'pe.c10l': '阅读 Alexandra 的帖子',
+    'pe.c10b': 'Alexandra 分享：在 Buddy 手术后寄来 51 BTC 的陌生人，也正是 2014 年写下那句话的人。他希望保持匿名，团队尊重这一点。',
+    'pe.c10t': '“Yes, that was me!”',
+    'pe.c9l': '查看交易',
+    'pe.c9b': '这笔交易的 OP_RETURN 写着 “Buddy is the best dog in the world”。任何比特币浏览器都能查到。',
+    'pe.c9t': '区块 299,825',
+    'pe.c8l': '阅读原帖',
+    'pe.c8b': '最初的求助帖，至今仍在 Bitcointalk 上，比狗狗币上线早六周。',
+    'pe.c8t': '“Buddy wants his Bitcoins”',
+    'pe.c7l': '打开 2013 年的推文',
+    'pe.c7b': '她被彻底锁号那天发给 Amir Taaki 的推文：狗狗需要手术，而她的 Intersango 又登录失败了。',
+    'pe.c7t': '“狗狗需要手术”',
+    'pe.c6l': '阅读 2013 年的帖子',
+    'pe.c6b': 'Alexandra 2013 年的 Bitcointalk 帖子，讲她无法登录 Intersango 账户，比 Buddy 的故事公开早了好几个月。',
+    'pe.c6t': '第一次被锁',
+    'pe.c5l': '打开 Alexandra 的帖子',
+    'pe.c5b': '$BUDDY 团队又以 BTC 向 Animal Rescue Corps 捐出 700 美元，累计捐款达到 2,400 美元。',
+    'pe.c5t': 'BUDDY × Animal Rescue Corps',
+    'pe.c4l': '打开置顶帖',
+    'pe.c4b': '我们的置顶帖分享了 Alexandra 回到她原始 Bitcointalk 帖子的消息，并附上我们的合约。',
+    'pe.c4t': '@BuddyonBNB 置顶帖',
+    'pe.c3l': '打开 Alexandra 的帖子',
+    'pe.c3b': 'Alexandra 说明她以前用 icicle、后来用 Icicle2 发帖，找回了旧的 Icicle2 账号，并附上了她在原帖里的新回复。',
+    'pe.c3t': '她确认 Bitcointalk 的帖子是她发的',
+    'pe.c2l': '打开 Alexandra 的帖子',
+    'pe.c2b': '她在自己的 X 账号上介绍自己是 Buddy 的主人，转发了 @BuddyonBNB 关于他故事的帖子，并写道 “We relaunched”（我们重新出发了）和 “We stand tall with Buddy”（我们和 Buddy 站在一起）。',
+    'pe.c2t': '“大家好，我是 Alex，Buddy 的主人。”',
+    'pe.c1l': '在 Bitcointalk 阅读第 86 楼',
+    'pe.c1b': '她以 Icicle2 的身份在同一个 “Buddy wants his Bitcoins” 帖子里写道，她支持这个团队和这份初心，号召大家“去看看并支持”，还贴出了我们的 BNB 合约地址：<code class="pe-ca">0x4e0026b2…f87777</code>。',
+    'pe.c1t': '她在 2013 年的原帖里公开支持 $BUDDY',
+    'pe.rl': '从 2013 年起，Buddy 的故事就是边发生边公开记录的。以下是原始出处。',
+    'pe.al': 'Buddy 的主人 Alexandra 支持 BNB 链上的 $BUDDY。下面每一条都是她本人的公开帖子，或是我们转发的帖子，你可以逐一打开核实。',
+    'pe.rh': '原始记录，逐条可查。',
+    'pe.ah': 'Buddy 的主人和我们站在一起。',
+    'tk.lede': '简单透明，全部上链。下面的每个数字都直接读取自 BNB 链上的 $BUDDY 合约，你可以自己逐一核实。',
+    'tk.s1': '总供应量：1,000,000,000，永久固定',
+    'tk.s2': '买入税',
+    'tk.s3': '卖出税',
+    'tk.s4': '奖励以 BNB 链上的比特币支付',
+    'tk.sh': '税收去向',
+    'tk.l1': 'BTCB 奖励，按持有 $BUDDY 的数量分给所有持有人',
+    'tk.l2': '市场推广：上所、宣传活动、社区和增长',
+    'tk.l3': '注入 PancakeSwap 流动性池，让池子越来越深',
+    'tk.f1': '✓ 所有权已放弃：代币合约的所有者是零地址。',
+    'tk.f2': '✓ 流动性已销毁：PancakeSwap LP 代币已发送到黑洞地址。',
+    'tk.f3': '✓ 已销毁超过 800 万枚 $BUDDY。',
+    'tk.f4': '✓ 在 flap.sh 发行，现在在 PancakeSwap（BNB 链）交易。',
+    'tk.f5': '✓ 无需质押，无法领取：随着交易量累积，BTCB 会自动发送给持有人。',
+    'tk.b1': '在 BscScan 上查看合约 ↗',
+    'tk.h': '代币经济，全部上链。',
+    'nav.tk': '代币经济',
+    'sf.b2': 'BscScan 上的 LP 持有人',
+    'sf.b1': 'BscScan 上的代币',
+    'sf.p4': 'DexScreener 于 2026 年 10 月 16 日批准了社区接管（CTO）。',
+    'sf.h4': '社区运营',
+    'sf.p3': '总量 1,000,000,000 枚 BUDDY，已销毁超过 800 万枚。',
+    'sf.h3': '总量固定',
+    'sf.p2': 'PancakeSwap 的 LP 代币已全部发送到销毁地址，流动性无法被撤走。',
+    'sf.h2': '流动性已销毁',
+    'sf.p1': '合约的所有者是零地址，没有人能使用仅限所有者的功能。',
+    'sf.h1': '合约所有权已放弃',
+    'sf.lede': '这些都是链上事实，不是承诺。每一条你都可以在 BscScan 上自己核实。和任何代币一样，$BUDDY 的价格仍会随买卖涨跌。',
+    'sf.h': '流动性无法被撤走。',
+    'ck.btn': '查询',
+    'ck.sub': '粘贴钱包地址，查看你持有的 $BUDDY 和已获得的 BTCB。只读查询，不用连接钱包，也不用签名。',
+    'ck.h': '查询你的分红',
+    'nav.memes': '表情包',
+    'mm.h': 'Buddy 表情包库。',
+    'mm.lede': '由社区创作。挑一张，带上 #BuddyOnBNB 并 @BuddyonBNB 发出去。点开可以看大图。',
+    'mm.b1': '在 X 上发表情包',
+    'mm.b2': '在 Telegram 分享',
+    'ln.h': '$BUDDY 官方链接',
+    'ln.lede': '只认准本页上的链接。管理员绝不会主动私信你，也不会索要你的助记词，或让你“验证”“同步”钱包。',
+    'nav.donate': '捐款',
+    'dn.h': '帮助像 Buddy 一样的狗狗。',
+    'dn.lede': 'Buddy 能活下来，是因为比特币圈里有人在乎一只素未谋面的病狗。把这份善意传下去：Animal Rescue Corps 从虐待、忽视和灾难中救助狗狗和其他动物，你可以用加密货币向他们捐款。',
+    'dn.tag': 'Animal Rescue Corps · 美国 501(c)(3) 非营利组织',
+    'dn.h3': '用加密货币捐给 Animal Rescue Corps',
+    'dn.p': '在他们的捐款页面选择币种后，会得到一个钱包地址。支持比特币（BTC）、以太坊（ETH）、USDC、狗狗币（DOGE）、Solana（SOL）、莱特币（LTC）等，在美国可抵税。',
+    'dn.b1': '用加密货币捐款',
+    'dn.b2': '用银行卡捐款',
+    'dn.b3': '了解 ARC',
+    'dn.n1': '<strong>直接捐给对方。</strong>你是在 Animal Rescue Corps 自己的页面上捐款，$BUDDY 不经手任何资金。',
+    'dn.n2': '<strong>请使用支持的币种。</strong>BNB 和 BTCB 不在他们的列表里。只发送他们页面上列出的币种和网络，否则捐款可能丢失。',
+    'dn.n3': '<strong>需要收据？</strong>按照他们页面上的步骤操作即可。捐款不可退还。',
+    'gm.p2': '带着 Buddy 一层层往上跳，把市值推向新高。吃比特币，躲红 K 线，把你的最佳成绩送上排行榜。',
+    'gm.b2': '开始 Buddy Jump',
+    'gm.h2': 'Buddy Jump',
+    'gm.t2': '街机 · 比赛',
+    'gm.p1': '和 Buddy 一起穿越狗狗文明之路：黎明遗迹、守护者森林、潮汐海岸、日落沙丘和灯笼之夜。换道、跳跃、滑铲，收集金币。',
+    'gm.b1': '开始 Buddy Rush',
+    'gm.h1': 'Buddy Rush',
+    'gm.t1': '3D 跑酷',
+    'gm.lede': '两款 Buddy 小游戏，浏览器里免费畅玩。带上 #BuddyOnBNB 晒出你的最佳成绩。',
+    'gm.h': '和 Buddy 一起玩。',
+    'nav.games': '游戏',
+    'e12.p2': '也就是说，把 Buddy 的名字永远写进比特币的人，就是那位在手术后、明知 Buddy 已经平安，还送来 51 BTC 的人。他希望暂时保持匿名，团队尊重他的决定。<a href="https://x.com/1c1cl3/status/2091252732304761043" target="_blank" rel="noopener">查看 Alexandra 的帖子</a>',
+    'e12.p1': '十二年后，Alexandra 用同一个邮箱再次联系了这位陌生人，只问了一个问题：第 299,825 号区块里的那句话是不是他写的？答案是肯定的。他说当时觉得好玩，还说这可能是区块链上最早的狗狗铭文之一，“挺神奇的”。他还把那张 Buddy 手术后的照片发了回来。',
+    'e12.h': '“是我写的！”',
+    'e12.d': '2026 年 8 月',
+    'nav.proof': '链上证据',
+    'nav.block': '⚡ 实时区块',
+    'nav.photos': '照片',
+    'nav.market': '行情',
+    'nav.buy': '如何购买',
+    'nav.menu': '菜单',
+    'rb.main': '持有 $BUDDY，赚取比特币。',
+    'rb.long': '每笔买入和卖出的一部分都会兑换成 BTCB，自动发给持有人。',
+    'rb.more': '了解详情',
+    'nav.rewards': 'BTC 分红',
+    'rw.h': '持有 $BUDDY，赚取比特币。',
+    'rw.lede': '$BUDDY 是 BNB 链上带比特币分红的税费代币，最初在 flap.sh 发行，现在在 PancakeSwap 上交易。每笔买入和卖出都会收取一小笔税费，兑换成 BTCB 后，发放给所有持有 $BUDDY 的人。不用质押，也不用注册，拿着就行。',
+    'rw.f1h': '有人交易 $BUDDY',
+    'rw.f1p': '每一笔买入和卖出都会支付一小笔税费。',
+    'rw.f2h': '税费换成 BTCB',
+    'rw.f2p': '其中用于分红的部分会被兑换成 BTCB，也就是 BNB 链上的比特币。',
+    'rw.f3h': '直接打到你的钱包',
+    'rw.f3p': 'BTCB 按每个人持有 $BUDDY 的数量来分配。拿得越多，分得越多。',
+    'rw.n1h': 'BTCB 是什么',
+    'rw.n1p': 'BTCB 是币安在 BNB 链上发行的比特币，与 BTC 按 1:1 锚定。你可以一直持有、拿去兑换，也可以转到交易所后提现成 BTC。',
+    'rw.n2h': '随交易量自动发放',
+    'rw.n2p': '随着交易量累积，BTCB 会自动发送给持有人。没有领取按钮，你也无法自己领取。只要持有，奖励就会到账。',
+    'rw.n3h': '取决于交易量',
+    'rw.n3p': 'BTCB 来自交易税费，所以交易活跃时分得多，交易冷清时分得少。没有固定数额，也不作任何保证。',
+    'rw.n4h': '在哪里查看',
+    'rw.n4p': '就在你持有 $BUDDY 的同一个钱包里。如果一开始没看到，在钱包的代币列表里搜索“BTCB”并打开显示即可。',
+
+    'hero.kicker': '比特币第 299,825 号区块，2014 年 5 月 9 日',
+    'hero.h1': '<span class="q">“</span>Buddy 是<br><span class="nw">世界上最好的狗<span class="q">”</span></span>',
+    'hero.lede': '2014 年，有人把这八个英文单词写进了比特币区块链。早在狗狗币诞生之前，Buddy 就已经是比特币圈里的一只狗了，它也是有据可查的、最早出现在区块链上的动物。它是一只真实存在过的狗，背后有一段真实的故事。现在，它来到了 BNB 链。',
+    'ca.label': '合约地址',
+    'btn.chart': '查看 K 线',
+    'btn.follow': '关注',
+    'btn.community': '加入 X 社区',
+    'btn.owner': 'Buddy 的主人',
+
+    'mk.title': 'BNB 链上的 $BUDDY',
+    'st.price': '价格',
+    'st.mcap': '市值',
+    'st.holders': '持有人',
+    'st.vol': '24 小时成交量',
+    'st.liq': '流动性',
+    'st.change': '24 小时涨跌',
+
+    'pr.h': '比特币的第一只狗。',
+    'pr.lede': '狗狗币上线的六周前，Buddy 就已经在 Bitcointalk 上“讨要他的比特币”了。几个月后，有人把它直接写进了区块链。这里的每一个日期都是公开的，都可以查证。',
+    'pr.d0': '2013 年 6 月',
+    'pr.w0': 'Alexandra 领养了 Buddy',
+    'pr.d1': '2013 年 10 月 25 日',
+    'pr.w1': '《Buddy wants his Bitcoins》发布在 Bitcointalk 上',
+    'pr.d2': '2013 年 12 月 6 日',
+    'pr.w2': '狗狗币上线',
+    'pr.d3': '2014 年 5 月 9 日',
+    'pr.w3': 'Buddy 被写入比特币第 299,825 号区块',
+    'pr.d4': '2014 年 9 月 28 日',
+    'pr.w4': '第一只猫 Bitcat 出现在第 322,917 号区块',
+    'pr.vh': '自己去验证',
+    'pr.vp': '在任意一个比特币区块浏览器里打开这笔交易，查看解码后的 OP_RETURN，内容就是 “Buddy is the best dog in the world”（Buddy 是世界上最好的狗）。从 2014 年 5 月起，它就一直公开在链上。',
+    'pr.txk': '交易哈希',
+    'pr.verify': '在 Blockchain.com 上验证',
+    'pr.copytx': '复制交易哈希',
+    'pr.cap': '第 299,825 号区块，2014 年 5 月 9 日。解码后的 OP_RETURN 内容为 “Buddy is the best dog in the world”。',
+
+    'st.h': 'Buddy 是一只真实的狗。',
+    'st.lede': '链上铭文只有八个单词。它背后是一只在路边被发现的狗、一位名叫 Alexandra 的女士、一个她怎么也登不进去的比特币账户，还有她为了让一只病狗活下去而拼尽全力的一年多。这些事大多在当时就公开发在网上，现在仍然查得到。（文中引语为英文原话的中文翻译。）',
+
+    'e1.d': '2011 年 5 月至 6 月',
+    'e1.h': '那笔比特币',
+    'e1.p1': '在早期的比特币圈子里，Alexandra 的网名叫 <strong>icicle</strong>。2011 年 5 月到 6 月，她给 Britcoin（后来改名为 Intersango 的交易所）汇了 500 英镑，买入了 51 枚比特币，外加不到一枚的零头。她当时公开发布了付款参考号和自己的用户 ID，所以这笔购买在发生的当下就留下了记录。',
+    'e1.p2': '这些比特币在她的 Intersango 账户里一放就是两年。后来 Buddy 出现了，它们才终于有了用处。',
+
+    'e2.d': '2013 年初',
+    'e2.h': '第一次被锁在门外',
+    'e2.p1': '2013 年初，Alexandra 登不上她的 Intersango 账户了。她提交了客服工单，追了好几个星期，到 3 月，这件事已经闹到了 Bitcointalk 论坛上。最后她总算登了回去。',
+    'e2.q': '“我花了三个月才重新登进去。”',
+    'e2.src': '查看 2013 年的 Bitcointalk 原帖',
+
+    'e3.d': '2013 年 6 月 9 日',
+    'e3.h': '她看到了 Buddy',
+    'e3.p1': 'Buddy 不是收容所里的狗。一位名叫 Christy 的女士在美国佐治亚州乡下的一条公路边，发现了四处游荡的它，把它带回了家。没人知道它到底几岁，好像也没有人在找它。Alexandra 在网上看到 Buddy 照片的前一天，她那只年迈的狗刚刚离开。她对 Buddy 几乎一无所知，但她知道自己想要它。',
+    'e3.p2': '接下来几天，她才知道它病得有多重。Buddy 患有严重的先天性<strong>主动脉瓣下狭窄</strong>，也就是血液流出心脏的那个瓣膜下方变窄了，它的心脏得比正常情况辛苦得多。这种病有手术可以治。Alexandra 几乎马上就找到了，读完了已发表的研究，并在第一次看到它照片的第九天，给佛罗里达大学发了邮件。那时候，Buddy 甚至还不是她的狗。',
+    'e3.q1': '“如果狭窄继续恶化，他到时候还能做手术吗？还是那时他已经太老了？”',
+    'e3.c1': 'Alexandra 致佛罗里达大学，2013 年 6 月 18 日',
+    'e3.p3': '领养一度差点泡汤，因为另一个人被排在了她前面。6 月 16 日，Alexandra 写道，她“一想到他以后会怎样，就心碎得不行”。第二天事情有了转机：“看来我还是有可能领养到 Buddy！”<strong>2013 年 6 月 22 日</strong>，她把 Buddy 接回了家。',
+    'e3.q2': '“我们本可以养一只健康的狗。我们选了他，是因为我知道有一种新手术能治好他，我知道不会有别人去救他、花那么多钱，我也知道我手里有一小笔比特币财富，可以用来做这件事。”',
+    'e3.c2': 'Alexandra，Bitcointalk，2013 年 10 月',
+    'e3.p4': '那笔旧比特币终于有了意义：Buddy。',
+
+    'e4.d': '2013 年 10 月',
+    'e4.h': '钱就在那里，却被锁住了',
+    'e4.p1': '10 月的一个周末，Alexandra 的一个孩子发现 Buddy 倒在后院，一动不动。Alexandra 亲手把它救醒，送去了兽医那里。兽医的话让人害怕：如果 Buddy 要做手术，就必须在几天之内做。钱她有，就在她的 Intersango 账户里。',
+    'e4.p2': '<strong>2013 年 10 月 22 日</strong>，就在争分夺秒的时候，她又一次被锁在了账户外面。这一次，问题再也没有解决。第二天早上她发帖说，网站还认得她的邮箱和用户 ID，却不认她的密码，每次重置都失败。',
+    'e4.q': '“一只患有严重主动脉瓣下狭窄的狗需要做手术。”',
+    'e4.c': 'Alexandra，Bitcointalk，2013 年 10 月 23 日',
+    'e4.p3': '三天后，她写信给 Christy：“关于 Buddy 的手术，我有个坏消息。我没法动用支付手术费的那笔钱了……我会拿回来的，问题只是我得闹多大、在哪儿闹。”她寄去护照做身份验证，公开求助，还报了警。全都没用。<strong>那些比特币至今没有归还。</strong>',
+    'e4.p4': '到 10 月底，Buddy 的名字已经出现在比特币圈的讨论里。那些币不再只是账户里的一个数字。背后有一位承诺要救一只狗的女士，有等着它好起来的孩子们，还有 Buddy，它根本不知道交易所是什么。',
+    'e4.f1': '“Buddy 想要回他的比特币”，2013 年 10 月 25 日。',
+    'e4.f2': '当年的求助原帖，至今仍保留在 Bitcointalk 上。',
+
+    'e5.d': '中间那一年',
+    'e5.h': '撑到手术那一天',
+    'e5.p1': '手术能治好 Buddy，难的是让它撑到那一天。Alexandra 一篇篇啃医学文献，根据学到的东西给它定了一套护理方案。她做笔记，把它的心率和饮食、运动对照着记录，每一处调整都记下来。目标很简单：在做手术之前，让它的心脏保持稳定。',
+    'e5.q1': '“我是靠做博士水平的研究让他活下来的——每一篇可能相关的论文、每一条我们已知的信号通路，我都研究过。”',
+    'e5.c1': 'Alexandra 写给 Buddy 团队的邮件',
+    'e5.q2': '“为了救那只狗，我拼尽了一切。三次。这可是个很长的故事。”',
+    'e5.c2': 'Alexandra 发给 Buddy 团队的消息',
+
+    'e6.d': '2013 年 12 月 6 日',
+    'e6.h': '狗狗币上线',
+    'e6.p1': '大多数人以为加密世界里的狗是从 Doge 开始的。可狗狗币上线那天，Buddy 早就公开地和比特币联系在一起了，就在 Alexandra 自己发的帖子里：它需要的手术，还有她取不出来的比特币。Buddy 来得更早。',
+
+    'e7.d': '2014 年 5 月 9 日',
+    'e7.h': '第 299,825 号区块里的八个单词',
+    'e7.p1': '这一切都不是秘密。任何人都能在 Bitcointalk 上读到那只生病的狗、那些被冻结的比特币，和那位不肯放弃的女士。然后在 2014 年 5 月 9 日，有人把八个单词永久写进了<strong>第 299,825 号区块</strong>：<strong>“Buddy is the best dog in the world.”</strong>（Buddy 是世界上最好的狗。）',
+    'e7.p2': '这个时间点很难让人忽视。2014 年 5 月 8 日和 9 日，那个 Bitcointalk 帖子还在陆续收到回复，正好就是这条铭文被打包上链的时候。论坛上的故事和链上的这句话，在比特币历史上的同一时刻交汇了。',
+    'e7.src': '查看这笔交易',
+
+    'e8.d': '2014 年 9 月',
+    'e8.h': '说好三十分钟的检查，做了九十分钟',
+    'e8.p1': '到 2014 年 8 月，一次新的检查结果好到可以重新考虑手术了，Alexandra 把它发给了佛罗里达。他们专程过去做评估。心脏科医生说检查大概要三十分钟，结果做了九十分钟。一开始看起来，他们可能来晚了。随后 Alexandra 看了数据，指出 Buddy 的心脏泵出的血量仍然完全正常。',
+    'e8.q': '“兽医本来都要建议不做手术了，觉得已经来不及救他了，然后才看到他的心脏泵出了多少血。”',
+    'e8.c': 'Alexandra，2014 年 9 月 30 日',
+    'e8.p2': '他们重新评估了一遍，Buddy 仍然符合手术条件。一年的研究没能消除狭窄，却做到了同样重要的事：让 Buddy 的身体撑到了还能做手术的时候。',
+
+    'e9.d': '2014 年 11 月 11 日',
+    'e9.h': 'Buddy 做上了手术',
+    'e9.p1': '他们开车去了佛罗里达，当天一早先在 Christy 家停了一下，让她在手术前再看看 Buddy。第二天，Alexandra 终于写下了那条她奋斗了一年多才等来的消息。',
+    'e9.q': '“Buddy 做完手术了。他状态很好……他平安挺过来了。”',
+    'e9.c': 'Alexandra，2014 年 11 月 12 日',
+    'e9.p2': '11 月 14 日，Buddy 回家了。八个月后，它的心脏很稳定，一切都好。那些比特币再也没有回来，但 Buddy 还是做上了手术。',
+
+    'e10.d': '后来',
+    'e10.h': '陌生人送来 51 BTC',
+    'e10.p1': 'Buddy 回家后不久，一位一直在看 Alexandra 帖子的匿名比特币用户给她发邮件，说想帮忙。她告诉他 Buddy 已经做完手术了，也没把这当真。可他还是送来了 51 BTC。他们通过几次信，为了感谢他，她给他发了一张 Buddy 刚做完手术时的照片。她一直没有忘记。',
+    'e10.p2': 'Buddy 那时已经平安了，这位陌生人还是伸出了手。',
+
+    'e11.d': '十多年后',
+    'e11.h': '找到 icicle',
+    'e11.p1': '多年以后，这条铭文被人重新挖了出来。大家翻遍了 Bitcointalk 的旧帖和钱包记录，想弄清楚 Buddy 到底是谁，线索一次次指向同一个网名：<strong>icicle</strong>。',
+    'e11.p2': 'Alexandra 回应了。她没有确认一下就消失，而是去翻找老照片。Gmail 不配合，她就找出一个旧的 Twitter 账号，把照片直接发到了 X 上的讨论串里。',
+    'e11.p3': '跟网名、日期和交易哈希打了好几个星期交道之后，Buddy 终于有了一张脸。',
+    'e11.q': '“关于 Buddy 的任何问题，我都很乐意回答。”',
+    'e11.p4': '她的 X 账号是 <a href="https://x.com/1c1cl3" target="_blank" rel="noopener">@1c1cl3</a>。',
+
+    'ph.h': '这就是 Buddy。',
+    'ph.lede': '这些是 Alexandra 分享的 Buddy 的照片。十二年来，它只是区块里的八个单词，现在你终于能看到它的样子了。点击照片可以放大。',
+    'ph.c1': 'Buddy',
+    'ph.c2': 'Buddy 和 Alexandra',
+    'ph.c3': '在兽医那里',
+    'ph.c4': '特写',
+    'ph.c5': '在院子里玩',
+    'ph.c6': '出去遛弯',
+    'ph.c7': '在家',
+
+    'by.h': '如何购买 $BUDDY',
+    'by.lede': 'Buddy 的故事始于比特币，而 $BUDDY 在 BNB 链上，并用 BTCB 给持有人分红。三步就能买到。',
+    'by.h1': '准备钱包',
+    'by.p1': 'MetaMask、Trust Wallet、币安钱包都可以。切换到 BNB 链，充一些 BNB，用来兑换和支付 gas 费。',
+    'by.h2': '复制合约地址',
+    'by.p2': '点击本页顶部的地址即可复制。任何人都能发一个叫 BUDDY 的币，所以请认准合约地址，而不是名字。',
+    'by.h3': '兑换',
+    'by.p3': '打开 PancakeSwap，粘贴合约地址，选好要兑换的 BNB 数量，确认即可。持有期间就会开始收到 BTCB。',
+
+    'ft.tag': '$BUDDY：自第 299,825 号区块起，链上第一只狗',
+
+    'ft.press': '媒体资料包',
+
+    'ft.priv': '隐私与免责声明',
+    'ft.comm': 'X 社区',
+    'ft.owner': 'Buddy 的主人',
+    'ft.proof': '链上证据',
+    'ft.disc': '$BUDDY 是一个社区 meme 币。BTCB 分红来自交易税费，完全取决于交易量，不作任何保证。本网站的任何内容都不构成投资建议。请自行研究，投入的资金切勿超过你能承受的损失。',
+    'ft.discmore': '阅读完整免责声明与隐私政策 →',
+
+    'alt.hero': 'Buddy 嘴里叼着一枚金色比特币',
+    'alt.tx': 'Blockchain.com 页面显示 2014 年 5 月 9 日第 299,825 号区块中的交易，解码后的 OP_RETURN 为 Buddy is the best dog in the world',
+    'alt.thread': 'Bitcointalk 帖子《Buddy wants his Bitcoins》，2013 年 10 月 25 日',
+    'alt.plea': 'icicle 在 Bitcointalk 上以 Buddy 的口吻发的帖子，2013 年 10 月 25 日',
+    'alt.p1': 'Buddy 站在草地上看着镜头',
+    'alt.p2': 'Buddy 和 Alexandra 在车里',
+    'alt.p3': 'Alexandra 和 Buddy 在兽医那里',
+    'alt.p4': 'Buddy 的脸部特写',
+    'alt.p5': 'Buddy 和另一只狗在院子里，旁边有一个网球',
+    'alt.p6': '有人牵着 Buddy 在院子里散步',
+    'alt.p7': 'Buddy 在家里的地毯上休息'
+  };
+
+  var UI = {
+    en: {
+      caPending: 'Drops at launch. Only trust the address posted here or on @buddyonbnb.',
+      copy: 'Copy', copied: 'Copied',
+      copyTx: 'Copy transaction ID', copiedTx: 'Copied',
+      title: '$BUDDY | The First Dog On Chain. Hold it, earn Bitcoin.',
+      stPre: 'Not trading yet', stWait: 'Waiting for the first pool', stLive: 'Live', stErr: 'Reconnecting',
+      notePre: 'Price, holders and the chart show up here on their own once the contract is live.',
+      noteWait: 'The contract is set. Stats appear as soon as the first trading pool gets picked up.',
+      noteLive: 'Updated {t}. Data from DexScreener and GeckoTerminal.',
+      noteErr: 'Couldn\u2019t reach the data feed. Trying again in a few seconds.',
+      close: 'Close', prev: 'Previous photo', next: 'Next photo', menu: 'Menu'
+    },
+    zh: {
+      caPending: '上线时公布。请只认准本站和 @buddyonbnb 发布的地址。',
+      copy: '复制', copied: '已复制',
+      copyTx: '复制交易哈希', copiedTx: '已复制',
+      title: '$BUDDY | 链上第一只狗，持有即可赚取比特币',
+      stPre: '尚未开盘', stWait: '等待交易池上线', stLive: '实时', stErr: '重新连接中',
+      notePre: '合约上线后，价格、持有人数量和 K 线图会自动显示在这里。',
+      noteWait: '合约地址已设置。第一个交易池被收录后，数据会马上显示。',
+      noteLive: '更新于 {t}。数据来自 DexScreener 和 GeckoTerminal。',
+      noteErr: '暂时无法获取数据，几秒后自动重试。',
+      close: '关闭', prev: '上一张', next: '下一张', menu: '菜单'
+    }
+  };
+
+  var lang = 'en';
+  var t = function (k) { return (UI[lang] && UI[lang][k] != null) ? UI[lang][k] : UI.en[k]; };
+
+  var i18nNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var altNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-alt]'));
+  var ariaNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-aria]'));
+  var EN_HTML = new Map(), EN_ALT = new Map(), EN_ARIA = new Map();
+  i18nNodes.forEach(function (n) { EN_HTML.set(n, n.innerHTML); });
+  altNodes.forEach(function (n) { EN_ALT.set(n, n.getAttribute('alt')); });
+  ariaNodes.forEach(function (n) { EN_ARIA.set(n, n.getAttribute('aria-label')); });
+
+  function setLang(l, save) {
+    lang = (l === 'zh') ? 'zh' : 'en';
+    var zh = lang === 'zh';
+    document.documentElement.lang = zh ? 'zh-CN' : 'en';
+    i18nNodes.forEach(function (n) {
+      var k = n.getAttribute('data-i18n');
+      n.innerHTML = (zh && ZH[k] != null) ? ZH[k] : EN_HTML.get(n);
+    });
+    altNodes.forEach(function (n) {
+      var k = n.getAttribute('data-i18n-alt');
+      n.setAttribute('alt', (zh && ZH[k] != null) ? ZH[k] : EN_ALT.get(n));
+    });
+    ariaNodes.forEach(function (n) {
+      var k = n.getAttribute('data-i18n-aria');
+      n.setAttribute('aria-label', (zh && ZH[k] != null) ? ZH[k] : EN_ARIA.get(n));
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    document.title = t('title');
+    $('lbClose').setAttribute('aria-label', t('close'));
+    $('lbPrev').setAttribute('aria-label', t('prev'));
+    $('lbNext').setAttribute('aria-label', t('next'));
+    renderCA();
+    renderMarket();
+    if (save) { try { localStorage.setItem('buddy-lang', lang); } catch (e) {} }
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); });
+  });
+
+  /* ---------------- mobile menu ---------------- */
+  var menuBtn = $('menuBtn'), navLinks = $('navLinks');
+  function closeMenu() { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', function () {
+    var open = !navLinks.classList.contains('open');
+    navLinks.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) closeMenu(); });
+
+  /* ---------------- copy helper ---------------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  /* ---------------- contract address ---------------- */
+  var caBox = $('caBox'), caBtn = $('caBtn'), caCopy = $('caCopy');
+  var caCopied = false, caTimer;
+  function renderCA() {
+    if (!CA_OK) {
+      caBox.setAttribute('data-state', 'pending');
+      $('caHead').textContent = t('caPending');
+      $('caTail').textContent = '';
+      caBtn.disabled = true;
+      caCopy.hidden = true;
+      $('caScan').hidden = true;
+      return;
+    }
+    caBox.setAttribute('data-state', 'live');
+    $('caHead').textContent = CA.slice(0, -6);
+    $('caTail').textContent = CA.slice(-6);
+    caBtn.disabled = false;
+    caBtn.setAttribute('aria-label', t('copy') + ' ' + CA);
+    caCopy.hidden = false;
+    caCopy.textContent = caCopied ? t('copied') : t('copy');
+    var scan = 'https://bscscan.com/token/' + CA;
+    $('caScan').href = scan; $('caScan').hidden = false;
+    $('footScan').href = scan; $('footScan').hidden = false;
+  }
+  caBtn.addEventListener('click', function () {
+    if (!CA_OK) return;
+    copyText(CA).then(function () {
+      caCopied = true; caBox.classList.add('copied'); renderCA();
+      clearTimeout(caTimer);
+      caTimer = setTimeout(function () { caCopied = false; caBox.classList.remove('copied'); renderCA(); }, 1800);
+    }).catch(function () {});
+  });
+
+  if ($('txCopy')) $('txCopy').addEventListener('click', function () {
+    var b = this;
+    copyText(TX).then(function () {
+      b.textContent = t('copiedTx'); b.classList.add('done');
+      setTimeout(function () { b.textContent = t('copyTx'); b.classList.remove('done'); }, 1800);
+    }).catch(function () {});
+  });
+
+  /* ---------------- chart links ---------------- */
+  var chartSet = false;
+  function setChartLink(url) {
+    if (!url) return;
+    ['chartBtn', 'footChart'].forEach(function (id) { $(id).href = url; $(id).hidden = false; });
+    $('xBtn').classList.remove('gold');
+    chartSet = true;
+  }
+  if (DEX_OK) setChartLink(DEX);
+
+  var embedded = false;
+  function embedChart(pairAddress) {
+    if (embedded || !pairAddress || !$('chartFrame')) return;
+    embedded = true;
+    $('chartFrame').src = 'https://dexscreener.com/bsc/' + pairAddress +
+      '?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=15';
+    $('chartWrap').hidden = false;
+  }
+
+  /* ---------------- market data ---------------- */
+  var mState = CA_OK ? 'wait' : 'pre';
+  var updatedAt = null;
+
+  function fmtUsd(n) {
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return '\u2014';
+    if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+    return '$' + n.toFixed(0);
+  }
+  function fmtPrice(p) {
+    p = Number(p);
+    if (!isFinite(p) || p <= 0) return '\u2014';
+    if (p >= 1) return '$' + p.toFixed(2);
+    if (p >= 0.01) return '$' + p.toFixed(4);
+    var m = p.toFixed(20).match(/^0\.(0*)(\d{1,4})/);
+    if (!m) return '$' + p;
+    var sub = String(m[1].length).split('').map(function (d) { return String.fromCharCode(0x2080 + Number(d)); }).join('');
+    return '$0.0' + sub + m[2];
+  }
+  function setStat(id, text) { $(id).textContent = text; }
+
+  function renderMarket() {
+    $('mk').setAttribute('data-state', mState);
+    $('mkStatus').setAttribute('data-state', mState);
+    var s = { pre: 'stPre', wait: 'stWait', live: 'stLive', err: 'stErr' }[mState];
+    $('mkStatusText').textContent = t(s);
+    var note;
+    if (mState === 'pre') note = t('notePre');
+    else if (mState === 'wait') note = t('noteWait');
+    else if (mState === 'err') note = t('noteErr');
+    else note = t('noteLive').replace('{t}', updatedAt ? updatedAt.toLocaleTimeString(lang === 'zh' ? 'zh-CN' : 'en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : '');
+    $('mkNote').textContent = note;
+  }
+
+  function getJSON(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function bestPair(list) {
+    var lc = CA.toLowerCase();
+    return (list || []).filter(function (p) {
+      return p && p.chainId === 'bsc' && p.baseToken && String(p.baseToken.address).toLowerCase() === lc;
+    }).sort(function (a, b) {
+      return ((b.liquidity && b.liquidity.usd) || 0) - ((a.liquidity && a.liquidity.usd) || 0);
+    })[0] || null;
+  }
+
+  function fetchPair() {
+    return getJSON('https://api.dexscreener.com/tokens/v1/bsc/' + CA)
+      .then(function (d) { return bestPair(Array.isArray(d) ? d : d && d.pairs); })
+      .catch(function () {
+        return getJSON('https://api.dexscreener.com/latest/dex/tokens/' + CA)
+          .then(function (d) { return bestPair(d && d.pairs); });
+      });
+  }
+
+  function fetchGecko() {
+    return getJSON('https://api.geckoterminal.com/api/v2/networks/bsc/tokens/' + CA)
+      .then(function (d) { return d && d.data && d.data.attributes; });
+  }
+
+  var busy = false;
+  function refreshMarket() {
+    if (!CA_OK || busy || document.hidden) return;
+    busy = true;
+    fetchPair().then(function (pair) {
+      if (pair) {
+        setStat('sPrice', fmtPrice(pair.priceUsd));
+        setStat('sMcap', fmtUsd(pair.marketCap != null ? pair.marketCap : pair.fdv));
+        setStat('sVol', fmtUsd(pair.volume && pair.volume.h24));
+        setStat('sLiq', fmtUsd(pair.liquidity && pair.liquidity.usd));
+        var ch = Number(pair.priceChange && pair.priceChange.h24);
+        var el = $('sChange');
+        if (isFinite(ch) && pair.priceChange && pair.priceChange.h24 != null) {
+          el.textContent = (ch > 0 ? '+' : '') + ch.toFixed(2) + '%';
+          el.classList.toggle('up', ch >= 0); el.classList.toggle('down', ch < 0);
+        } else { el.textContent = '\u2014'; el.classList.remove('up', 'down'); }
+        if (!DEX_OK && pair.url) setChartLink(pair.url);
+        embedChart(pair.pairAddress);
+        mState = 'live'; updatedAt = new Date();
+        return;
+      }
+      // no DexScreener pair yet: try GeckoTerminal (covers pools DexScreener hasn't indexed)
+      return fetchGecko().then(function (a) {
+        if (a && Number(a.price_usd) > 0) {
+          setStat('sPrice', fmtPrice(a.price_usd));
+          setStat('sMcap', fmtUsd(a.market_cap_usd != null ? a.market_cap_usd : a.fdv_usd));
+          setStat('sVol', fmtUsd(a.volume_usd && a.volume_usd.h24));
+          setStat('sLiq', fmtUsd(a.total_reserve_in_usd));
+          if (!chartSet) setChartLink('https://www.geckoterminal.com/bsc/tokens/' + CA);
+          mState = 'live'; updatedAt = new Date();
+        } else {
+          mState = 'wait';
+        }
+      }).catch(function () { if (mState !== 'live') mState = 'wait'; });
+    }).catch(function () {
+      mState = (mState === 'live' || mState === 'err') ? 'err' : 'wait';
+    }).then(function () { busy = false; renderMarket(); });
+  }
+
+  function refreshHolders() {
+    if (!CA_OK || document.hidden) return;
+    /* same count as the Holder Wall: wallets holding at least 1 $BUDDY (from our own data service) */
+    Promise.resolve(window.FX_DATA).then(function (d) {
+      var n = d && d.holderCount ? d.holderCount : null;
+      if (n) setStat('sHolders', new Intl.NumberFormat(lang === 'zh' ? 'zh-CN' : 'en-US').format(n));
+    }).catch(function () {});
+  }
+
+  /* ---------------- photo lightbox ---------------- */
+  var lb = $('lb'), phs = Array.prototype.slice.call(document.querySelectorAll('.ph')), cur = 0;
+  function show(i) {
+    cur = (i + phs.length) % phs.length;
+    var img = phs[cur].querySelector('img');
+    $('lbImg').src = img.currentSrc || img.src;
+    $('lbImg').alt = img.alt;
+    $('lbCap').textContent = phs[cur].querySelector('.ph-cap').textContent;
+  }
+  phs.forEach(function (p, i) {
+    p.addEventListener('click', function () {
+      show(i);
+      if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+    });
+  });
+  function closeLb() { if (lb.close) lb.close(); else lb.removeAttribute('open'); }
+  $('lbClose').addEventListener('click', closeLb);
+  $('lbPrev').addEventListener('click', function () { show(cur - 1); });
+  $('lbNext').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') closeLb(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  var tx0 = null;
+  lb.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx0 == null) return;
+    var dx = e.changedTouches[0].clientX - tx0;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    tx0 = null;
+  });
+
+  /* ---------------- start ---------------- */
+  var start = 'en';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('buddy-lang');
+    if (q === 'zh' || q === 'en') start = q;
+    else if (saved === 'zh' || saved === 'en') start = saved;
+    else if (/^zh/i.test(navigator.language || '')) start = 'zh';
+  } catch (e) {}
+  setLang(start, false);
+
+  if (CA_OK) {
+    refreshMarket();
+    setTimeout(refreshHolders, 1200);
+    setInterval(refreshMarket, 15000);
+    document.addEventListener('fx:data', refreshHolders);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { refreshMarket(); refreshHolders(); }
+    });
+  }
+})();
+</script>
+
+
+
+
+<script>
+/* rewards checker (read-only, BNB Chain public RPC) */
+(function () {
+  var CA = '0x4e0026b2a27f60cd7ed8bb71f9489501b1f87777';
+  var DIVIDEND = '0x726e2c6B6479a4f6D0d1197D8459F6225B9F95A9';
+  var RPCS = ['https://bsc-dataseed.bnbchain.org', 'https://bsc-rpc.publicnode.com'];
+  var form = document.getElementById('checkForm'); if (!form) return;
+  var zh = function () { return document.documentElement.lang === 'zh-CN'; };
+  var L = function (en, cn) { return zh() ? cn : en; };
+  function pad(a) { return a.toLowerCase().replace(/^0x/, '').padStart(64, '0'); }
+  function units(h) { if (!h || h === '0x') return 0; return Number(BigInt(h)) / 1e18; }
+  function call(to, data, i) {
+    i = i || 0;
+    return fetch(RPCS[i], { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: to, data: data }, 'latest'] }) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw new Error(j.error.message); return j.result; })
+      .catch(function (e) { if (i + 1 < RPCS.length) return call(to, data, i + 1); throw e; });
+  }
+  function btc(v) { return v === 0 ? '0 BTCB' : (v < 0.000001 ? v.toExponential(2) : v.toFixed(v < 0.01 ? 8 : 6)) + ' BTCB'; }
+  function box(k, v, sub) { return '<div class="ck-box"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + (sub ? '<div class="ck-sub2">' + sub + '</div>' : '') + '</div>'; }
+  function usd(n) { if (n == null || isNaN(n)) return null; if (n === 0) return '$0.00'; if (n < 0.01) return '<$0.01'; return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function btcUsd() {
+    return getJSON('https://api.coinbase.com/v2/prices/BTC-USD/spot').then(function (j) { return Number(j.data.amount); })
+      .catch(function () { return getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd').then(function (j) { return Number(j.bitcoin.usd); }); })
+      .catch(function () { return null; });
+  }
+  function buddyUsd() {
+    return getJSON('https://api.dexscreener.com/latest/dex/tokens/' + CA).then(function (j) {
+      var ps = (j.pairs || []).filter(function (x) { return x.chainId === 'bsc' && x.priceUsd; });
+      ps.sort(function (a, b) { return ((b.liquidity && b.liquidity.usd) || 0) - ((a.liquidity && a.liquidity.usd) || 0); });
+      return ps.length ? Number(ps[0].priceUsd) : null;
+    }).catch(function () { return null; });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = document.getElementById('ckAddr').value.trim(), msg = document.getElementById('ckMsg'), out = document.getElementById('ckResult');
+    out.innerHTML = '';
+    if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { msg.textContent = L('That doesn’t look like a wallet address. It starts with 0x and is 42 characters long.', '这看起来不像钱包地址。地址以 0x 开头，共 42 个字符。'); return; }
+    msg.textContent = L('Checking…', '查询中…');
+    Promise.all([call(CA, '0x70a08231' + pad(a)), call(DIVIDEND, '0x27ce0147' + pad(a)), call(DIVIDEND, '0xa8b9d240' + pad(a)), btcUsd(), buddyUsd()])
+      .then(function (r) {
+        var bal = units(r[0]), total = units(r[1]), pending = units(r[2]), bp = r[3], tp = r[4];
+        var balTxt = Math.floor(bal).toLocaleString('en-US') + ' $BUDDY';
+        window.FX_LAST = { addr: a, bal: bal, balUsd: tp ? bal * tp : null, total: total, totalUsd: bp ? total * bp : null };
+        document.dispatchEvent(new CustomEvent('fx:checked'));
+        var tUsd = bp ? usd(total * bp) : null, pUsd = bp ? usd(pending * bp) : null, bUsd = tp ? usd(bal * tp) : null;
+        out.innerHTML = box(L('Your $BUDDY', '你的 $BUDDY'), bUsd ? '≈ ' + bUsd : balTxt, bUsd ? balTxt : '') +
+          box(L('Bitcoin earned so far', '累计获得比特币'), tUsd ? '≈ ' + tUsd : btc(total), tUsd ? btc(total) : '') +
+          box(L('Waiting to be paid', '待发放'), pUsd ? '≈ ' + pUsd : btc(pending), pUsd ? btc(pending) : '');
+        msg.textContent = L('Read-only. Nothing was connected or signed.', '只读查询，没有连接或签名任何东西。');
+      })
+      .catch(function () { msg.textContent = L('Couldn’t reach BNB Chain right now. Please try again in a minute.', '暂时无法连接 BNB 链，请稍后再试。'); });
+  });
+})();
+</script>
+
+<script>
+/* Buddy Jump live leaderboard (public, read-only) */
+(function () {
+  var API = 'https://zwbwmbvrvqpwkghjlejf.supabase.co/functions/v1/buddy-leaderboard/leaderboard?limit=10';
+  var KEY = 'YOUR_PUBLISHABLE_KEY';
+  var list = document.getElementById('lbList'); if (!list) return;
+  var zh = function () { return document.documentElement.lang === 'zh-CN'; };
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function cap(n) { n = Number(n) || 0; if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B'; if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M'; if (n >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K'; return '$' + n; }
+  function ago(iso) { var t = Date.parse(iso); if (!t) return ''; var d = (Date.now() - t) / 1000;
+    if (d < 3600) return Math.max(1, Math.round(d / 60)) + (zh() ? ' 分钟前' : 'm ago');
+    if (d < 86400) return Math.round(d / 3600) + (zh() ? ' 小时前' : 'h ago');
+    return Math.round(d / 86400) + (zh() ? ' 天前' : 'd ago'); }
+  function load() {
+    fetch(API, { headers: { Accept: 'application/json', apikey: KEY }, credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var e = (j && j.entries || []).slice(0, 10);
+        if (!e.length) { list.innerHTML = '<li class="lb-empty">' + (zh() ? '还没有成绩，来当第一个吧！' : 'No scores yet. Be the first!') + '</li>'; return; }
+        list.innerHTML = e.map(function (x, i) {
+          return '<li><span class="rk">' + (x.rank || i + 1) + '</span><span class="who">' + esc(x.name) + '</span><span class="amt">' + cap(x.score) + '</span><span class="when">' + ago(x.submittedAt) + '</span></li>';
+        }).join('');
+      })
+      .catch(function () { list.innerHTML = '<li class="lb-empty">' + (zh() ? '排行榜暂时无法加载。' : 'The leaderboard can’t be reached right now.') + '</li>'; });
+  }
+  load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
+})();
+</script>
+<script>
+/* visitor stats: Cloudflare Web Analytics (no cookies, no personal data); loads only when a token is set above */
+(function () {
+  var t = (window.BUDDY && window.BUDDY.cfAnalytics || '').trim();
+  if (!/^[a-f0-9]{32}$/i.test(t)) return;
+  var s = document.createElement('script');
+  s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: t }));
+  document.body.appendChild(s);
+})();
+</script>
+<script src="story.bundle.js?v=102" defer></script>
+<script id="keepScroll">/* Back button returns to where you were, even though sections load in after the page opens */
+(function(){try{var K='y:'+location.pathname,ss=sessionStorage;if('scrollRestoration' in history)history.scrollRestoration='manual';
+var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},back=nav.type==='back_forward',busy=false;
+var t=0;function save(){if(busy)return;try{ss.setItem(K,String(Math.round(scrollY)))}catch(e){}}
+addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(save,150)},{passive:true});addEventListener('pagehide',save);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)save();},true);
+if(back){var y=+(ss.getItem(K)||0);if(y>0){busy=true;var n=0,ok=0,stop=function(){busy=false;n=999};window.__fxRestoring=true;
+['wheel','touchmove','keydown','mousedown'].forEach(function(ev){addEventListener(ev,stop,{passive:true,once:true})});
+(function go(){if(n>=999)return;if(Math.abs(scrollY-y)>4){scrollTo(0,y);ok=0}else ok++;if(++n<120&&ok<12)setTimeout(go,100);else{busy=false;window.__fxRestoring=false}})();}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||a.target==='_blank'||history.length<2)return;
+var r=document.referrer;if(r.indexOf(location.origin)!==0)return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.hash)return;
+var rp=new URL(r).pathname,up=u.pathname;function nm(p){p=p.replace(/\/index\.html$/,'/').replace(/\.html$/,'');return p}
+if(a.hasAttribute('data-back')||nm(rp)===nm(up)){if(nm(up)===nm(location.pathname))return;e.preventDefault();history.back();}});
+}catch(e){}})();</script>
+<script src="lx.js?v=3" defer></script>
+<script>(function(){try{function fix(){document.querySelectorAll('.fw-g > div').forEach(function(c){var b=c.querySelector('b');if(!b)return;var m=(b.textContent||'').match(/^\s*(\d+)\s*(d\b|天|días?|dias?)/i);c.classList.toggle('pf-stale',!!(m&&+m[1]>3));});}fix();document.addEventListener('DOMContentLoaded',fix);setInterval(fix,2000);}catch(e){}})();</script></body></html>
